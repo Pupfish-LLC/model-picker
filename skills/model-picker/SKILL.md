@@ -7,7 +7,7 @@ description: Use for choosing a Claude model and effort level for a task, an age
 
 Pick the Claude model and effort level that fits the work, the stakes and the way the person pays. The aim is the cheapest pick that still gets the work right the first time. A pick that is too large wastes money or plan allowance. A pick that is too small costs more in the end, because failed attempts and rework are not free.
 
-**Last reviewed: 2026-11-12.** Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+**Last reviewed: 2026-11-19.** Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 
 Every score and cost behind this guidance is Anthropic's published figure or a reading of an Anthropic chart, not a measurement on the user's own work. Treat the picks as a well-supported starting point. When a choice is close, say so, and suggest the user measure on their own work.
 
@@ -31,7 +31,6 @@ The same task can deserve a different pick depending on what the tokens draw on.
 
 - **Situation 1.** Fable can use up to 50 percent of the weekly limit. It draws from the same weekly limit as the other models and uses it faster. It is not a separate pool.
 - **Situation 3.** Someone who chooses to pay for Fable with usage credits pays per token for that work, so situation 2 and the Fable profile apply to it.
-- **Launch week only.** Through 2026-11-16 at 11:59 pm Pacific time, Pro and standard Team seats have Fable included for up to 50 percent of their weekly limits. After that it bills to usage credits. They stay in situation 3. The `/model` check may not work on those plans that week, so go by the plan name.
 - **Free plan.** Outside this lineup. It has no Opus, Fable or Claude Code (Anthropic's plan pricing page, read 2026-11-09).
 
 If you cannot tell and the profiles give different picks, give each in one line.
@@ -61,7 +60,7 @@ The rest is the same on every profile.
 
 Why the Included and Fable profiles differ. On an included plan Fable shares the one weekly limit and uses it faster than the other models, and Anthropic does not publish by how much. Anthropic's own advice is to start most work on Opus 5.5 and move up to Fable 5.2 for demanding reasoning and long-horizon agentic work, or when Opus 5.5 at higher effort still falls short. So the Included profile spends Fable where it matters most: on the highest-stakes work, and on building work where Opus 5.5 clearly tried and was still wrong. The Fable profile, for people who pay per token, goes a step further than that advice and makes Fable 5.2 at medium the default for substantial building. There the cost is in dollars, and on two coding benchmarks Fable 5.2 at medium scores about level with or slightly above Opus 5.5 at high for about the same cost per task (one a chart reading, one published by Anthropic from a single run). The choice is close. Two other benchmarks point different ways: Opus 5.5 cost less at a similar pass rate on one, and Fable 5.2 scored higher for about 1.6 times the cost on the other. So for a user who pays per token, name Opus 5.5 at high as the close alternative.
 
-Where the building picks go beyond Anthropic's advice. Anthropic's cost guide (read 2026-11-12) names Opus 5.5 at medium, its default effort, as the starting point for most agent workloads. The picks above use high. On the five benchmarks with figures for both levels, high scored about 2 to 7 points above medium for about 20 to 65 percent more cost per task, and a failed build costs a rerun and a review. The gain is small, and these are the plugin owner's choices, not Anthropic's. A user who prefers Anthropic's advice as given starts on Opus 5.5 at medium, reruns failures at high, and moves to Fable 5.2 only when Opus 5.5 at higher effort still falls short. Where tests reliably catch failures, and waiting for a second run on those failures is acceptable, Anthropic's figures on one benchmark favor that approach on cost.
+Where the building picks go beyond Anthropic's advice. Anthropic's cost guide (last read 2026-11-19) names Opus 5.5 at medium, its default effort, as the starting point for most agent workloads. The picks above use high. On the five benchmarks with figures for both levels, high scored about 2 to 7 points above medium for about 20 to 65 percent more cost per task, and a failed build costs a rerun and a review. The gain is small, and these are the plugin owner's choices, not Anthropic's. A user who prefers Anthropic's advice as given starts on Opus 5.5 at medium, reruns failures at high, and moves to Fable 5.2 only when Opus 5.5 at higher effort still falls short. Where tests reliably catch failures, and waiting for a second run on those failures is acceptable, Anthropic's figures on one benchmark favor that approach on cost.
 
 The evidence for every row is in `references/evidence.md`. Read it when the user asks why, challenges a pick, or the task sits between two rows.
 
@@ -112,7 +111,7 @@ How to set it, by surface:
 - **Claude Code main session:** `/model <name>` and `/effort <level>` at the start of the session. Fable 5.2 needs Claude Code 2.1.321 or later.
 - **Claude Code subagents:** an agent file with `model:` and `effort:` in its front matter. Set both. See below.
 - **Claude apps:** the model selector, and the effort control where one is shown. Do not give click-by-click instructions from memory.
-- **Through the Claude Platform:** the model ID and the effort setting on the request. Note that Sonnet 5.5 and Fable 5.2 default to high there and to medium in the apps and Claude Code.
+- **Through the Claude Platform:** the model ID and the effort setting on the request. Note that Sonnet 5.5 and Fable 5.2 default to high there and to medium in the apps and Claude Code. For agent work, Anthropic advises a `max_tokens` (output cap) of 64,000, or 128,000, the maximum, when a single cut-off attempt is costly.
 
 Model IDs: `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`.
 

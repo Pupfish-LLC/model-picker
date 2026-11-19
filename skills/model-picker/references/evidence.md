@@ -1,6 +1,6 @@
 # Evidence behind the picks
 
-Last reviewed 2026-11-12.
+Last reviewed 2026-11-19.
 
 ## Contents
 
@@ -110,7 +110,7 @@ All published by Anthropic in the release text. They support the pattern that Fa
 
 ## 5. Anthropic's cost guide: scores and costs by effort
 
-Source: Anthropic, "Optimizing for cost and intelligence", https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence, read 2026-11-12. Unless a line says otherwise, every figure in this section is published by Anthropic in that page's text, tables or benchmark notes.
+Source: Anthropic, "Optimizing for cost and intelligence", https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence, read 2026-11-12. Read again on 2026-11-19, when the figures matched this section. Unless a line says otherwise, every figure in this section is published by Anthropic in that page's text, tables or benchmark notes.
 
 How to read these figures:
 
@@ -390,8 +390,11 @@ What this means for picking:
 - Tune one model before adding a second. Anthropic's cost guide says to sweep effort on the current model first and to "build a pairing only if it beats the single model's whole curve of score against spend".
 - Agents earn their tokens in four cases: parallel work, keeping noisy output out of the main session, unbiased review, and review limited to read-only tools. On the same or a smaller model they give parallelism or fresh eyes, not a better answer.
 - Agent teams use about seven times the tokens of a single session when teammates run in plan mode. Anthropic suggests Sonnet for teammates and small teams.
+- **The output cap for agent work.** Published by Anthropic in its cost guide, read 2026-11-19: "Set `max_tokens` to 64,000 for agentic work, or to 128,000, the maximum, when a single cut-off attempt is costly." `max_tokens` is the setting on a Claude Platform request that caps the tokens in one response. Anthropic's figures are from its "internal repository-task benchmark", with each model at its default effort. Fable 5.2 with `max_tokens` at 16,384 had 85 percent of attempts cut off and solved 20.3 percent, against 77.4 percent at 64,000. Opus 5.5 at 16,384 had 25 percent of attempts cut off and solved 57.6 percent, against 75.6 percent at 64,000. The 16,384 figures average two runs. The 64,000 figures are single runs. This is a different benchmark from the internal agentic-coding benchmark in section 5, which ran with a cap of 128,000, so do not set these scores beside that table. The advice matters to applications that call the Claude Platform directly. It is not known whether it was on the page when it was read on 2026-11-12.
 
 ## 12. Open questions
+
+Rechecked at the 2026-11-19 review. None of the open questions below had closed.
 
 - How much faster Fable draws the shared weekly limit than Opus. This is not published. Anthropic says only that Fable models use plan limits "faster than other Claude models". Until it is known, Fable work cannot be priced in plan allowance, only in dollars per task. This is one reason included plans default to Opus 5.5 at high.
 - How the weekly limit weighs Opus, Sonnet and Haiku tokens against each other.
@@ -419,26 +422,29 @@ Closed at the 2026-11-09 review. The details and sources are in `plans-and-costs
 - Anthropic, Claude Fable product page: https://www.anthropic.com/claude/fable (still showed Fable 5.1 to an automated fetch on 2026-11-09)
 - Anthropic, Introducing Claude Sonnet 5.5 (2026-09-28): https://www.anthropic.com/news/claude-sonnet-5-5
 - Anthropic, Introducing Claude Haiku 5.5 (2026-10-07): https://www.anthropic.com/claude-haiku-5-5
-- Anthropic, Optimizing for cost and intelligence: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (read 2026-11-12)
+- Anthropic, Optimizing for cost and intelligence: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (read 2026-11-12 and again 2026-11-19)
 - Anthropic, models overview: https://platform.claude.com/docs/en/about-claude/models/overview (read 2026-11-12)
-- Anthropic, pricing: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-09 and again 2026-11-12)
-- Anthropic help center, Claude Fable models on your plan: https://support.claude.com/en/articles/15424964 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12)
-- Anthropic help center, Claude Fable 5.2 launch offers: https://support.claude.com/en/articles/17506494 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12)
-- Anthropic help center, Use Claude Code with your Pro, Max, or Ultra plan: https://support.claude.com/en/articles/11145838 (read 2026-11-09, first from a summary, then in full, and read again 2026-11-12)
-- Anthropic help center, Manage usage credits for paid Claude plans: https://support.claude.com/en/articles/12429409 (read 2026-11-09 and again 2026-11-12)
-- Anthropic, plan pricing page: https://claude.com/pricing (read 2026-11-09, first from a summary, then in full)
+- Anthropic, pricing: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-09, 2026-11-12 and 2026-11-19)
+- Anthropic help center, Claude Fable models on your plan: https://support.claude.com/en/articles/15424964 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12 and 2026-11-19)
+- Anthropic help center, Claude Fable 5.2 launch offers: https://support.claude.com/en/articles/17506494 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, and again 2026-11-19 after the offer on Pro and standard Team seats ended on 2026-11-16)
+- Anthropic help center, Use Claude Code with your Pro, Max, or Ultra plan: https://support.claude.com/en/articles/11145838 (read 2026-11-09, first from a summary, then in full, and read again 2026-11-12 and 2026-11-19)
+- Anthropic help center, Manage usage credits for paid Claude plans: https://support.claude.com/en/articles/12429409 (read 2026-11-09, 2026-11-12 and 2026-11-19)
+- Anthropic, plan pricing page: https://claude.com/pricing (read 2026-11-09, first from a summary, then in full, and read again 2026-11-19)
 - Anthropic, Choosing a Claude model and effort level in Claude Code (2026-07-07): https://claude.com/blog/claude-model-and-effort-level-in-claude-code
 - Anthropic, The advisor strategy (2026-04-09): https://claude.com/blog/the-advisor-strategy
-- Claude Code changelog on GitHub: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (read 2026-11-12, when the newest version listed was 2.1.323)
-- Claude Code documentation, model configuration: https://code.claude.com/docs/en/model-config (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12. It covers Fable 5.2)
+- Claude Code changelog on GitHub: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (read 2026-11-12, when the newest version listed was 2.1.323. Read again 2026-11-19, when the newest version listed was 2.1.328)
+- npm registry, publish dates of Claude Code versions (read 2026-11-19): 2.1.325 on 2026-11-13, 2.1.326 on 2026-11-16, 2.1.327 on 2026-11-17 and 2.1.328 on 2026-11-18
+- Claude Code documentation, model configuration: https://code.claude.com/docs/en/model-config (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, when it covered Fable 5.2. See the note below this list for 2026-11-19)
 - Claude Code documentation, subagents: https://code.claude.com/docs/en/sub-agents (read 2026-11-09 and again 2026-11-12)
 - Claude Code documentation, environment variables: https://code.claude.com/docs/en/env-vars (read 2026-11-12)
 - Claude Code documentation, the advisor: https://code.claude.com/docs/en/advisor (read 2026-11-09, checked again 2026-11-12)
 - Claude Code documentation, prompt caching: https://code.claude.com/docs/en/prompt-caching (read 2026-11-09, checked again 2026-11-12)
 - Anthropic, Claude Platform release notes: https://platform.claude.com/docs/en/release-notes/overview (read 2026-11-09)
-- Claude Code documentation, costs: https://code.claude.com/docs/en/costs (read 2026-11-09)
+- Claude Code documentation, costs: https://code.claude.com/docs/en/costs (read 2026-11-09 and again 2026-11-19)
 - Third party, Kingy AI, Fable 5.2 specifications and system-card cost figures: https://kingy.ai/blog/claude-fable-5-2/ (read 2026-11-09)
 - Third party, DataCamp, Haiku 5.5 table: https://www.datacamp.com/blog/claude-haiku-5-5
 - Third party, Beam, Haiku 5.5 effort figures from Artificial Analysis: https://beam.ai/agentic-insights/claude-haiku-5-5-subagents
 - Third party, AI Catchup, Haiku 5.5 CursorBench figures: https://aicatchup.com/news/claude-haiku-5-5
 - Third party, Computing for Geeks, eight-task Haiku 5.5 test: https://computingforgeeks.com/claude-haiku-5-5-released-features-benchmarks/
+
+A conflict between sources, not resolved at the 2026-11-19 review. On that day the model configuration, subagents, advisor and prompt caching pages of the Claude Code documentation, as fetched, did not show Fable 5.2. On 2026-11-12 the model configuration page covered it. The fetch may have been served an older copy, which is not confirmed. The Fable 5.2 setup facts rest on two sources published by Anthropic and read on 2026-11-19: the Claude Code changelog's 2.1.321 entry and help article 15424964. No fact was changed because of the conflict. The detail is in the note at the top of `claude-code-setup.md`.

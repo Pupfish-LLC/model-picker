@@ -1,6 +1,6 @@
 # How to read a score against cost chart
 
-Last reviewed 2026-11-12.
+Last reviewed 2026-11-19.
 
 Anthropic publishes charts that plot a benchmark score against the cost per task for each model at each effort level. This is the method used to turn those charts into picks. Use it when a new model or a new chart appears, or when the user wants to see the reasoning.
 

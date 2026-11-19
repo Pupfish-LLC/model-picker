@@ -12,7 +12,71 @@ Version numbers:
 
 The guidance is reviewed in full every week. In a week where nothing needed to change, only the review date and the version move. Those weeks are listed on the one line below, with the version published that week, and get no entry of their own.
 
-Since 2.1.0: none yet.
+Since 2.2.0: none yet.
+
+## [2.2.0] - 2026-11-19
+
+No pick changes. The launch offer that included Fable on Pro plans and standard Team seats ended on 2026-11-16, so the wording about it is removed. Fable on those plans bills to usage credits again, which is what the picks already assumed. This release also adds Anthropic's advice on the output cap for agent work, and records one conflict between sources that is not resolved.
+
+### Should you change what you use?
+
+- **No pick changes.** Every pick in the table is the same as in 2.1.0. So are the three payment situations and the eight agent templates.
+- **On Pro or a standard Team seat.** Fable now bills to usage credits again, as the plugin already assumed. You stay in case 3, and Opus 5.5 at high stays your default. The one Fable limit reset those plans received expired on 2026-11-16 as well.
+- **If you call the Claude Platform directly.** Set `max_tokens`, the cap on output tokens, to 64,000 for agent work, or to 128,000, the maximum, when a single cut-off attempt is costly. This is Anthropic's advice, read on 2026-11-19. In its figures a cap of 16,384 cut off 85 percent of Fable 5.2 attempts and 25 percent of Opus 5.5 attempts.
+- **If your Claude Code agent files pin their own models.** Use Claude Code 2.1.327 or later. Version 2.1.325 fixed a subagent with its own model being moved to the plan-mode model when the model setting is `opusplan` or `haiku`. Version 2.1.327 fixed a finished subagent resuming on the model and effort of a sibling subagent that messaged it.
+
+### Removed: the launch week
+
+Source: Anthropic help article 17506494, read on 2026-11-19. It says "When the week ends, Fable models go back to running on usage credits on Pro plans and standard seats on Team plans." The week ended on 2026-11-16 at 11:59 pm Pacific time. The article showed no new offer and no changed date.
+
+- `SKILL.md`: the "Launch week only" line in step 2 is removed.
+- `README.md`: the launch-week paragraph is removed, and so is the sentence saying the `/model` check may not work during that week.
+- `plans-and-costs.md`: the launch-week subsection is now a short historical note. The line about what was not checked during the launch week is removed. The Fable limit reset for Pro and standard Team seats is marked as expired. The resets for Max, Ultra and premium seats are unchanged and still expire on 2027-03-08.
+- Help article 15424964 and the plan pricing page, both read on 2026-11-19, still say that Fable on Pro is paid with usage credits.
+
+### Added
+
+- **The output cap for agent work.** Anthropic's cost guide, read on 2026-11-19, says "Set `max_tokens` to 64,000 for agentic work, or to 128,000, the maximum, when a single cut-off attempt is costly." On Anthropic's "internal repository-task benchmark", with each model at its default effort, Fable 5.2 solved 20.3 percent at a cap of 16,384 and 77.4 percent at 64,000. Opus 5.5 solved 57.6 percent at 16,384 and 75.6 percent at 64,000. The 16,384 figures average two runs and the 64,000 figures are single runs. This is a different benchmark from the internal agentic-coding one in `evidence.md`, section 5. The figures are in `evidence.md`, section 11. `SKILL.md` gains one sentence in the line on setting a model through the Claude Platform.
+- **Claude Code changes in 2.1.325 to 2.1.327**, from the Claude Code changelog, published by Anthropic and read on 2026-11-19. They are in `claude-code-setup.md`, sections 4 and 5.
+  - 2.1.325 fixed subagents with their own model "being moved to the plan-mode model when the model setting is `opusplan` or `haiku`".
+  - 2.1.325 fixed subagents on a different model "sizing file reads and MCP results with the main session's model". MCP is the Model Context Protocol, the way tools connect to Claude.
+  - 2.1.326 "Fixed the subagent model set in managed settings not applying in Claude Desktop's Code tab; it now overrides your own, as in a terminal, unless those settings also pick a provider or gateway".
+  - 2.1.327 "Fixed a finished subagent resuming on the model and effort of a sibling subagent that messaged it".
+  - 2.1.327 "Changed subagents launched without a model to stay on the model they started on when resumed, including after `/model`".
+- **Compaction under `opusplan`**, in `plans-and-costs.md`, section 5. The same changelog says 2.1.326 "Changed automatic compaction in plan mode to use the model answering you, such as Opus with `opusplan`, so it can cost more".
+- **Self-serve Enterprise** is added to the "Not confirmed" list in `plans-and-costs.md`, with the quotes on both sides. Anthropic's plan pricing page says Enterprise is "Seat price + usage at API rates", which points to pay per token. The Claude Code documentation's costs page says "On Teams and Enterprise plans, usage draws from each member's seat allowance." Both were read on 2026-11-19. Step 2 of the skill does not place this plan yet and is unchanged.
+
+### Updated facts
+
+- Team seats and seat-based Enterprise seats have a per-seat allowance on a rolling five-hour window and a weekly window, sized by seat tier. This was marked "read once" and is now confirmed from the Claude Code documentation's costs page, read on 2026-11-19. That page does not separate the Enterprise types, so the line is kept to seat-based Enterprise seats.
+- Enterprise plans. Help article 15424964, read on 2026-11-19, says of Fable 5.2: "Seven days after launch, it's added to every role that has any Fable model enabled, and any default set to a Fable model moves to Fable 5.2, unless an admin opts out first." By that policy the addition was due on 2026-11-16. `plans-and-costs.md` now says so, and says that no public source confirms it happened. It is not verified. Check with your organization's admin.
+- The newest Claude Code version in Anthropic's changelog, read on 2026-11-19, is 2.1.328. Publish dates from the npm registry: 2.1.325 on 2026-11-13, 2.1.326 on 2026-11-16, 2.1.327 on 2026-11-17 and 2.1.328 on 2026-11-18.
+- Help articles 11145838 and 12429409 each still said on 2026-11-19 that "Max and Ultra plans also have a separate weekly limit for Fable." `plans-and-costs.md` explains why that means the 50 percent cap and not a second allowance.
+- Source dates. The pricing page, the plan pricing page, the cost guide, the costs page, the Claude Code changelog and help articles 11145838, 12429409, 15424964 and 17506494 were read again on 2026-11-19, and their dates are updated.
+- The review date is 2026-11-19 in the skill, the readme and every reference file.
+
+### A conflict between sources, not resolved
+
+- On 2026-11-19 four pages of the Claude Code documentation, as fetched, did not show Fable 5.2: model configuration, subagents, the advisor and prompt caching. The model configuration page said `fable` resolves to Fable 5.1, and its version history ended at v2.1.293. On 2026-11-12 the same page covered Fable 5.2. The fetch may have been served an older copy. That is not confirmed.
+- No Fable 5.2 fact was changed because of it. The minimum version, 2.1.321, rests on the Claude Code changelog and help article 15424964, both published by Anthropic and read on 2026-11-19.
+- Three Fable 5.2 statements were last confirmed from the documentation on 2026-11-12 and could not be reconfirmed: medium as its default effort in Claude Code, that a Fable 5.2 main session accepts only Fable 5.2 as its advisor, and that changing effort keeps the prompt cache. `claude-code-setup.md` and section 13 of `evidence.md` record this.
+
+### Not changed
+
+- Every pick, the payment situations, the eight agent templates, the model IDs and the rules that decide close calls.
+- Prices. Anthropic's pricing page was read again on 2026-11-19 and every figure matched.
+- The lineup. No new, changed or retired model was found.
+- The evidence. The cost guide's figures were read again on 2026-11-19 and matched `evidence.md`. No new benchmark result by effort level that bears on a pick was found.
+- The open questions in `evidence.md`, section 12. They were rechecked and none had closed.
+- No issues were open on the repository.
+
+### Known gaps
+
+- The conflict above between the Claude Code documentation pages and the changelog.
+- Whether Fable 5.2 was added automatically on Enterprise plans on 2026-11-16 is not verified.
+- Self-serve Enterprise is not yet placed in a payment case, because Anthropic's pages disagree. The owner has been asked.
+- It is not known whether the `max_tokens` advice was already on the cost guide when it was read on 2026-11-12.
+- How much faster Fable uses the shared weekly limit than Opus, and how plans weigh the other models against each other, were still unpublished on 2026-11-19.
 
 ## [2.1.0] - 2026-11-12
 

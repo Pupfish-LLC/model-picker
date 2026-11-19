@@ -1,6 +1,17 @@
 # Setting models and effort in Claude Code
 
-Last reviewed 2026-11-12 against the Claude Code documentation and the Claude Code changelog. Version numbers below are the minimum Claude Code version for that feature.
+Last reviewed 2026-11-19 against the Claude Code changelog and help article 15424964. Four documentation pages this file draws on did not show Fable 5.2 when fetched that day, so nothing here was reconfirmed from them. The note below explains. Version numbers below are the minimum Claude Code version for that feature.
+
+The 2026-11-19 review. Read that day:
+
+- The Claude Code changelog on GitHub, https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md, published by Anthropic. The newest version listed was 2.1.328. Publish dates from the npm registry, read the same day: 2.1.325 on 2026-11-13, 2.1.326 on 2026-11-16, 2.1.327 on 2026-11-17 and 2.1.328 on 2026-11-18. The changelog is the source for the changes in 2.1.325, 2.1.326 and 2.1.327 (sections 4 and 5).
+- Help article 15424964, "Claude Fable models on your plan", https://support.claude.com/en/articles/15424964, published by Anthropic.
+
+A conflict between sources that is not resolved. On 2026-11-19 the model configuration, subagents, advisor and prompt caching pages of the documentation, as fetched, did not show Fable 5.2. The model configuration page said `fable` resolves to Fable 5.1 and "Fable 5.1 requires Claude Code v2.1.257 or later", and its version history ended at v2.1.293. On 2026-11-12 the same page covered Fable 5.2. The fetch may have been served an older copy of the pages. That is not confirmed. No Fable 5.2 fact in this file was changed because of it. Where each one stands:
+
+- Resting on the changelog and the help article, both read on 2026-11-19: Fable 5.2 needs 2.1.321 or later. The changelog's 2.1.321 entry reads "Added Claude Fable 5.2 (`claude-fable-5-2`), now the default Fable model". The help article says "Fable 5.2 requires version 2.1.321 or later". This file takes "the default Fable model" to mean that `fable` resolves to Fable 5.2, which the documentation stated on 2026-11-12.
+- Last confirmed from the documentation on 2026-11-12, and not reconfirmed on 2026-11-19: medium as the Claude Code default effort for Fable 5.2 (sections 4 and 9), the rule that a Fable 5.2 main session accepts only Fable 5.2 as its advisor (section 10), and that changing effort keeps the prompt cache on Fable 5.2 (`plans-and-costs.md`, section 5). The same holds for the details of the `fable` short name in section 9: the gateway exception and which accounts a saved Fable 5.1 choice moves on.
+- Every other fact below that comes from those four pages stands as last read on 2026-11-09 or 2026-11-12. That includes the lines that say "at the review date".
 
 Facts added at the 2026-11-12 review come from these sources, each read that day:
 
@@ -8,7 +19,7 @@ Facts added at the 2026-11-12 review come from these sources, each read that day
 - Subagents, https://code.claude.com/docs/en/sub-agents, and environment variables, https://code.claude.com/docs/en/env-vars: the limits on running and nested subagents.
 - Model configuration, https://code.claude.com/docs/en/model-config: how effort levels are saved per model, and which plans a saved Fable 5.1 choice moves on.
 
-Where the documentation lags the changelog. On 2026-11-12 the model configuration and subagents pages still said only that the session's effort level "doesn't apply" to an agent on another model, and the environment variables page had no entry for `CLAUDE_CODE_SUBAGENT_EFFORT`. For those two facts the changelog is the only source, and it is one line each. The pages do cover Fable 5.2.
+Where the documentation lags the changelog. On 2026-11-12 the model configuration and subagents pages still said only that the session's effort level "doesn't apply" to an agent on another model, and the environment variables page had no entry for `CLAUDE_CODE_SUBAGENT_EFFORT`. For those two facts the changelog is the only source, and it is one line each. On that date the pages covered Fable 5.2.
 
 Facts from the 2026-11-09 review were read that day and checked a second time the same day. They come from four pages of the Claude Code documentation:
 
@@ -87,6 +98,8 @@ Model, first match wins (2.1.251 or later):
 3. The `CLAUDE_CODE_SUBAGENT_MODEL` environment variable.
 4. The main session's model.
 
+From 2.1.327 a subagent started without a model keeps its model when it is resumed. The changelog entry, read 2026-11-19: "Changed subagents launched without a model to stay on the model they started on when resumed, including after `/model`".
+
 Effort, first match wins:
 
 1. The `CLAUDE_CODE_EFFORT_LEVEL` environment variable.
@@ -97,7 +110,7 @@ Effort, first match wins:
    - An agent on the main conversation's model runs at the level picked in the session or set with `--effort`.
    - An agent on another model does not take the session's level. From 2.1.317 it uses "that model's saved effort level or its default, instead of the session's effort level" (changelog). The same line covers teammates in an agent team.
 
-- What a saved effort level is. Claude Code saves a level for each model, under the `modelSettings` key in the user settings file, when one is confirmed with `/effort` or in the `/model` picker (model configuration documentation). The changelog does not define "its default". The documentation gives medium as the Claude Code default for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+- What a saved effort level is. Claude Code saves a level for each model, under the `modelSettings` key in the user settings file, when one is confirmed with `/effort` or in the `/model` picker (model configuration documentation). The changelog does not define "its default". The documentation gives medium as the Claude Code default for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (for Fable 5.2, last confirmed on 2026-11-12, see the note at the top).
 - So an agent file with no `effort:` line can run at a level the user once saved for that model in another session. Do not rely on it. The documentation's advice still holds: "To pick a subagent's level, set `effort` in its definition." Set `effort` in the file and verify from the transcript (section 8).
 - Not confirmed: whether `CLAUDE_CODE_SUBAGENT_EFFORT` is used before or after the model's saved level, and whether it applies to an agent on the session's own model. The changelog's wording, "when nothing else names one", suggests it comes last. It has not been tested.
 - Versions of this file before 2.0.0 said an agent with no effort of its own takes the session's level. That holds only for an agent on the session's own model. Before 2.1.317 the documentation did not say which level an agent on another model ran at.
@@ -138,6 +151,16 @@ Check these before relying on agent files. Look in the environment and in the us
 | `ultracode` | Turns on a workflow mode that starts more agents |
 | `advisorModel` | Adds a second model that agents inherit (section 10) |
 | `ANTHROPIC_DEFAULT_OPUS_MODEL` and the matching Sonnet, Haiku and Fable variables | Change what the short names mean |
+| The model setting `opusplan` or `haiku`, on versions before 2.1.325 | A subagent with its own model could be moved to the plan-mode model. Fixed in 2.1.325 |
+
+Fixes that bear on agent files, from the Claude Code changelog, read 2026-11-19. Each quote is the changelog's entry.
+
+- 2.1.325, the last row above: "Fixed subagents with their own model being moved to the plan-mode model when the model setting is `opusplan` or `haiku`."
+- 2.1.325: "Fixed subagents on a different model sizing file reads and MCP results with the main session's model." MCP is the Model Context Protocol, the way tools connect to Claude.
+- 2.1.326: "Fixed the subagent model set in managed settings not applying in Claude Desktop's Code tab; it now overrides your own, as in a terminal, unless those settings also pick a provider or gateway".
+- 2.1.327: "Fixed a finished subagent resuming on the model and effort of a sibling subagent that messaged it".
+
+So where agent files pin models, 2.1.327 or later is advised, because it has all four fixes. Someone affected only by the plan-mode fix needs 2.1.325.
 
 ## 6. The built-in helper agents
 
@@ -186,9 +209,9 @@ Transcripts are deleted after 30 days by default.
 - `/model <name>` sets the model. `/effort <level>` sets the effort. Do both at the start of a session, because a later model switch rereads the whole conversation at full price.
 - The `model` and `effortLevel` settings set defaults. `effortLevel` accepts low, medium, high and xhigh, not max. Max applies to the current session only.
 - Claude Code saves an effort level for each model, under `modelSettings` in the user settings file. A top-level `effortLevel` in the user settings file does not apply to Opus 5.5 or to models released after it. Those start at their own default until a level is chosen for them with `/effort` or the `/model` picker. A top-level `effortLevel` in project, local or managed settings applies to every model (model configuration documentation, read 2026-11-12).
-- Defaults at the review date: Opus 5.5 is the default model on Pro, Max, Team and Enterprise accounts. Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 default to medium effort in Claude Code. No Fable model is the default on any plan.
+- Defaults at the review date: Opus 5.5 is the default model on Pro, Max, Team and Enterprise accounts. Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 default to medium effort in Claude Code (for Fable 5.2, last confirmed on 2026-11-12, see the note at the top). No Fable model is the default on any plan.
 - Do not put a `model:` line in the front matter of a skill used in the middle of a long session. It switches models for that turn and breaks the cache. Hand the work to an agent instead.
-- Minimum versions: Fable 5.2 needs 2.1.321. Fable 5.1 needs 2.1.257 (help article 15424964 says 2.1.255). Opus 5.5 needs 2.1.280, Sonnet 5.5 needs 2.1.284, and Haiku 5.5, including as the `haiku` short name, needs 2.1.293. If `claude-fable-5-2` is not accepted, update Claude Code.
+- Minimum versions: Fable 5.2 needs 2.1.321 (changelog and help article 15424964, read 2026-11-19). Fable 5.1 needs 2.1.257 by the documentation and 2.1.255 by help article 15424964, and both still said so on 2026-11-19. Opus 5.5 needs 2.1.280, Sonnet 5.5 needs 2.1.284, and Haiku 5.5, including as the `haiku` short name, needs 2.1.293. If `claude-fable-5-2` is not accepted, update Claude Code.
 - Short names from 2.1.321: `fable` resolves to Fable 5.2, except in sessions that go through a Claude apps gateway (the documentation's term). `best` resolves to the same model as `opus`.
 - A saved Fable 5.1 choice moves to the `fable` short name, and so to Fable 5.2, on Pro, Max and Ultra the first time 2.1.321 or later runs. Team and Enterprise accounts wait on their organization's settings. Console accounts, third-party providers, and project, local or managed settings keep `claude-fable-5-1`. To go back, run `/model claude-fable-5-1` (documentation and changelog, read 2026-11-12).
 - Where Fable bills to usage credits, the `/model` picker shows "Requires usage credits" on the Fable row. Under zero data retention the Fable row stays grayed out with a note. Which plans and seats this applies to is in `plans-and-costs.md`, section 3.
@@ -201,13 +224,13 @@ The advisor lets the main model consult a second, usually stronger, model at key
 
 - Turn it on with `/advisor opus`, the `advisorModel` setting, or `--advisor` at launch. Turn it off with `/advisor off`.
 - It is experimental and works only when signed in to Anthropic directly, not through a cloud provider.
-- The advisor must rank at or above the main model. A Fable 5.2 main session accepts only Fable 5.2 as its advisor. A Fable 5.1 main session accepts Fable 5.2 or Fable 5.1. Sonnet 5.5 accepts Fable, Opus 5 or later, or Sonnet 5.5. Opus 5.5 accepts Fable or Opus 5 or later. Haiku 5.5 accepts Fable, recent Opus, Sonnet 5 or later, or Haiku 5.5.
+- The advisor must rank at or above the main model. A Fable 5.2 main session accepts only Fable 5.2 as its advisor (last confirmed on 2026-11-12, see the note at the top). A Fable 5.1 main session accepts Fable 5.2 or Fable 5.1. Sonnet 5.5 accepts Fable, Opus 5 or later, or Sonnet 5.5. Opus 5.5 accepts Fable or Opus 5 or later. Haiku 5.5 accepts Fable, recent Opus, Sonnet 5 or later, or Haiku 5.5.
 - Each consultation rereads the whole conversation at the advisor's price with no cache discount.
 - Subagents inherit the configured advisor.
 - Turning it on or off does not break the main session's cache.
 - A Fable advisor bills the way Fable does on the user's plan.
 
-A possible use on the Opus profile: Sonnet 5.5 as the main model with an Opus advisor for long routine builds. Test it before relying on it, and check that the main model consults the advisor at all. Anthropic's cost guide (read 2026-11-12) reports figures for the current models through the Claude Platform's advisor tool, not through Claude Code. There, Sonnet 5.5 at high did not consult an Opus 5.5 advisor on any of 20 coding problems, and Opus 5.5 at high with a Fable 5.1 advisor gained 1.7 points for about 2.1 times the cost. Anthropic's summary: "An advisor can help only when the executor consults it." The figures are in `evidence.md`, section 5.
+A possible use on the Opus profile: Sonnet 5.5 as the main model with an Opus advisor for long routine builds. Test it before relying on it, and check that the main model consults the advisor at all. Anthropic's cost guide (read 2026-11-12 and again 2026-11-19) reports figures for the current models through the Claude Platform's advisor tool, not through Claude Code. There, Sonnet 5.5 at high did not consult an Opus 5.5 advisor on any of 20 coding problems, and Opus 5.5 at high with a Fable 5.1 advisor gained 1.7 points for about 2.1 times the cost. Anthropic's summary: "An advisor can help only when the executor consults it." The figures are in `evidence.md`, section 5.
 
 ## 11. Notes for cloud providers
 
