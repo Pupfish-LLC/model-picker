@@ -12,9 +12,9 @@ Version numbers:
 
 The guidance is reviewed in full every week. In a week where nothing needed to change, only the review date and the version move. Those weeks are listed on the one line below, with the version published that week, and get no entry of their own.
 
-Since 2.2.0: none yet.
+Since 2.1.1: none yet.
 
-## [2.2.0] - 2026-11-19
+## [2.1.1] - 2026-11-19
 
 No pick changes. The launch offer that included Fable on Pro plans and standard Team seats ended on 2026-11-16, so the wording about it is removed. Fable on those plans bills to usage credits again, which is what the picks already assumed. This release also adds Anthropic's advice on the output cap for agent work, and records one conflict between sources that is not resolved.
 
