@@ -1,6 +1,6 @@
 # Plans, prices and token costs
 
-Last reviewed 2026-11-19. Plan rules and prices change often. When the answer matters, tell the user to check their own usage page and Anthropic's pricing page.
+Last reviewed 2026-12-02. Read again that day: Anthropic's pricing page and help articles 15424964 and 17506494. Could not be read that day, so not rechecked: help article 11145838, the plan pricing page, and the Claude Code documentation pages on costs, model configuration and prompt caching. Every other source keeps the date given beside it. Plan rules and prices change often. When the answer matters, tell the user to check their own usage page and Anthropic's pricing page.
 
 ## Contents
 
@@ -14,7 +14,7 @@ Last reviewed 2026-11-19. Plan rules and prices change often. When the answer ma
 
 ## 1. Prices per million tokens
 
-List prices in US dollars, from Anthropic's pricing page, https://platform.claude.com/docs/en/about-claude/pricing. Read again on 2026-11-12 and on 2026-11-19. Every figure below matched both times.
+List prices in US dollars, from Anthropic's pricing page, https://platform.claude.com/docs/en/about-claude/pricing. Read again on 2026-11-12, 2026-11-19 and 2026-12-02. Every figure below matched each time.
 
 | Model | Input | Output | Cache write, 5 minutes | Cache write, 1 hour | Cache read | Batch input | Batch output |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Notes:
 - Batch is half price on input and output.
 - US-only inference costs 1.1 times on every line.
 - All four current models have a one-million-token context window and a maximum output of 128,000 tokens (published by Anthropic, models overview, https://platform.claude.com/docs/en/about-claude/models/overview, read 2026-11-12).
+- Web search costs $10 per 1,000 searches, plus standard token costs for search-generated content (published by Anthropic, the same pricing page, read 2026-12-02). This file had not recorded it before. It does not change a pick.
 
 ## 2. Price per token against cost per task
 
@@ -50,9 +51,11 @@ On a subscription the real currency is the plan's allowance, not dollars.
 
 Unless a line says otherwise, the facts in sections 3 and 4 were read on 2026-11-09 and read a second time the same day to check them. A fact that was read only once says so. Help articles 11145838, 12429409, 15424964 and 17506494 were read again on 2026-11-12, when nothing recorded here had changed. What that reading added is marked 2026-11-12. They were read again on 2026-11-19. What that reading changed is marked 2026-11-19. The main change is that the launch offer on Pro and standard Team seats has ended.
 
+The 2026-12-02 review. Articles 15424964 and 17506494 were read again and matched what is recorded here. Article 11145838 and the plan pricing page could not be read that day, so what rests on them was not rechecked on 2026-12-02 and stands as read on 2026-11-19. Article 12429409 keeps its 2026-11-19 date.
+
 ### Limits by plan
 
-Source: Anthropic help article 11145838, "Use Claude Code with your Pro, Max, or Ultra plan", https://support.claude.com/en/articles/11145838. The Fable share is from article 15424964, below.
+Source: Anthropic help article 11145838, "Use Claude Code with your Pro, Max, or Ultra plan", https://support.claude.com/en/articles/11145838. It could not be read on 2026-12-02, so this table was not rechecked that day. The Fable share is from article 15424964, below, which was.
 
 | Plan | Limits |
 | --- | --- |
@@ -68,7 +71,7 @@ Source: Anthropic help article 11145838, "Use Claude Code with your Pro, Max, or
 
 ### Where Fable is included, and where it bills to usage credits
 
-Source: Anthropic help article 15424964, "Claude Fable models on your plan", https://support.claude.com/en/articles/15424964.
+Source: Anthropic help article 15424964, "Claude Fable models on your plan", https://support.claude.com/en/articles/15424964. Read again on 2026-12-02, when the table below still matched it.
 
 | Plan or seat | How Fable is paid for |
 | --- | --- |
@@ -87,7 +90,7 @@ Source: Anthropic help article 15424964, "Claude Fable models on your plan", htt
 
 ### The launch week on Pro and standard Team, now ended
 
-Source: Anthropic help article 17506494, "Claude Fable 5.2 launch offers", https://support.claude.com/en/articles/17506494. Read on 2026-11-09 and 2026-11-12, and again on 2026-11-19, after the offer ended.
+Source: Anthropic help article 17506494, "Claude Fable 5.2 launch offers", https://support.claude.com/en/articles/17506494. Read on 2026-11-09 and 2026-11-12, and again on 2026-11-19, after the offer ended. Read again on 2026-12-02, when it said the same.
 
 - A historical note. From the release on 2026-11-09 through 2026-11-16 at 11:59 pm Pacific time, Pro plans and standard Team seats had Fable included for up to 50 percent of their weekly limits.
 - The offer has ended. In the article's words: "When the week ends, Fable models go back to running on usage credits on Pro plans and standard seats on Team plans." On 2026-11-19 the article showed no new offer and no changed date.
@@ -95,7 +98,7 @@ Source: Anthropic help article 17506494, "Claude Fable 5.2 launch offers", https
 
 ### Fable limit resets
 
-Same article, re-verified 2026-11-09 and read again on 2026-11-19.
+Same article, re-verified 2026-11-09 and read again on 2026-11-19 and 2026-12-02. On 2026-12-02 the counts, the eligibility rule and the expiry date below were unchanged.
 
 - A reset gives back the usage spent on Fable models against the weekly limit. Usage on other models stays.
 - It also refills the whole five-hour window, on accounts that have one.
@@ -106,18 +109,19 @@ Same article, re-verified 2026-11-09 and read again on 2026-11-19.
 ### Where Fable is not offered
 
 - Under zero data retention, an arrangement where Anthropic does not keep an organization's prompts and responses, Fable 5.2 is not available unless expressly authorized by Anthropic. It needs 30-day data retention (Claude Platform release notes, https://platform.claude.com/docs/en/release-notes/overview).
-- On Enterprise plans, Fable 5.2 stays off until an admin enables it. Help article 15424964, read 2026-11-19, states the policy: "Seven days after launch, it's added to every role that has any Fable model enabled, and any default set to a Fable model moves to Fable 5.2, unless an admin opts out first." By that policy the addition was due on 2026-11-16. No public source confirms that it happened, so this is not verified. Whether Fable 5.2 is on in a given organization should be checked with its admin.
+- On Enterprise plans, Fable 5.2 stays off until an admin enables it. Help article 15424964, read 2026-11-19, states the policy: "Seven days after launch, it's added to every role that has any Fable model enabled, and any default set to a Fable model moves to Fable 5.2, unless an admin opts out first." By that policy the addition was due on 2026-11-16. No public source confirms that it happened, so this is not verified. The article, read again on 2026-12-02, states the same policy and still does not say that it happened. Whether Fable 5.2 is on in a given organization should be checked with its admin.
 - Where an organization cannot use Fable, the Fable row in the `/model` picker is grayed out with a note. Where a model allowlist or an organization restriction excludes it, the row is missing (Claude Code model configuration documentation).
 
 ### Not confirmed
 
 - How plans weigh models against each other inside the weekly limit. Anthropic says only that Fable models use the limit "faster than other Claude models".
 - How much faster Fable draws the weekly limit than Opus. The charts give Fable's cost in dollars per task. What the same work costs in plan allowance is not published.
-- Both were still unpublished on 2026-11-19.
+- Both were still unpublished on 2026-11-19, and in the pages read on 2026-12-02. Help article 15424964 still gave no figure that day. Help article 11145838 could not be read.
 - Which payment situation self-serve Enterprise falls in (added 2026-11-19). Anthropic's own pages disagree, so step 2 of the skill does not place it yet. Every quote below is published by Anthropic and was read on 2026-11-19.
   - For pay per token, situation 2. The plan pricing page, https://claude.com/pricing, says on its Enterprise card "Seat price + usage at API rates" and "US$20/seat/month, billed annually, 20 seat minimum. Usage cost scales with model and task." Its frequently asked questions say "Pricing is $20 per seat per month plus usage billed at API rates". Its comparison table shows usage credits as "n/a" and Fable as "Yes" for both Enterprise columns.
   - Against. The Claude Code documentation's costs page, https://code.claude.com/docs/en/costs, says "On Teams and Enterprise plans, usage draws from each member's seat allowance. On the Console and on cloud providers, usage is billed per token." It also says the `/usage-credits` command works "In self-serve Enterprise organizations".
   - Help article 15424964, the source for the plan table above, does not name self-serve Enterprise.
+  - Not rechecked on 2026-12-02. Neither the plan pricing page nor the costs page could be read that day, so the quotes above stand as read on 2026-11-19 and the conflict is still open. Help article 15424964, read on 2026-12-02, still does not name self-serve Enterprise.
   - Until step 2 places it, give someone on a self-serve Enterprise plan the picks for situation 2 and for situation 3 in one line each. Step 2 already says to do that when it cannot tell.
 
 Observed once (Ultra plan, 2026-11-09): the usage page showed "Weekly, all models" and "Weekly, Fable" as two bars that reset together. About 38,000 tokens of Fable work moved neither bar by a whole percent. Read together with the help article, the Fable bar tracks Fable's capped share of the one weekly limit. It is not a second allowance.
@@ -150,15 +154,17 @@ Breaks the cache:
 - **Switching models.** Each model has its own cache. This is why a long session should not change model midway.
 - **An automatic fallback from Fable.** A request that a Fable model's safety checks flag, most often on cybersecurity or biology, is run again on an older Opus model: Opus 5 for biology and Opus 4.8 for cybersecurity. That is a model switch, and the session stays on that model until the user runs `/model` (Claude Code model configuration and prompt caching documentation, read twice on 2026-11-09).
 - A skill or command whose front matter names a `model` different from the session's. It switches models for that turn.
+  - From Claude Code 2.1.330 the switch reaches less far. The Claude Code changelog, published by Anthropic and read 2026-12-02, says that version "Changed skills that Claude runs with a `model` setting, other than `context: fork` skills, to leave subagents, forks, compaction and `/recap` on the session's model". So when Claude runs such a skill, other than a `context: fork` skill, those four no longer move to the skill's model. Whether this covers a skill the user starts by typing its name is not stated.
+  - The entry does not say that the turn itself stops switching, so the line above stands for the turn. The entry names skills and does not mention commands.
 - The `opusplan` setting, at every switch into and out of plan mode.
   - From 2.1.326 this can cost more. The Claude Code changelog, published by Anthropic and read 2026-11-19, says that version "Changed automatic compaction in plan mode to use the model answering you, such as Opus with `opusplan`, so it can cost more".
 - Turning fast mode on (once per conversation).
-- Compacting the conversation, by design.
+- Compacting the conversation, by design. The point at which Claude Code compacts on its own changed in 2.1.334 (`claude-code-setup.md`, section 4).
 - A break longer than the cache lifetime.
 
 Keeps the cache:
 
-- **Changing effort** on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, when signed in with a Claude subscription or a Claude Platform key (Claude Code prompt caching documentation, https://code.claude.com/docs/en/prompt-caching, read twice on 2026-11-09 and checked again on 2026-11-12). This covers Fable 5.2. That was last confirmed from the documentation on 2026-11-12. On 2026-11-19 the page as fetched did not show Fable 5.2, so it could not be reconfirmed (see the 2026-11-19 note at the top of `claude-code-setup.md`). Changing effort still breaks the cache on other models, on Amazon Bedrock and Google Cloud, through a Claude apps gateway (the documentation's term), under a configuration for HIPAA, the United States health privacy law, and when `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` is set. Microsoft Foundry is not in that list, so check before relying on either behavior there.
+- **Changing effort** on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, when signed in with a Claude subscription or a Claude Platform key (Claude Code prompt caching documentation, https://code.claude.com/docs/en/prompt-caching, read twice on 2026-11-09 and checked again on 2026-11-12). This covers Fable 5.2. That was last confirmed from the documentation on 2026-11-12. On 2026-11-19 the page as fetched did not show Fable 5.2, so it could not be reconfirmed (see the 2026-11-19 note at the top of `claude-code-setup.md`). On 2026-12-02 the page could not be read, so it was not rechecked. Changing effort still breaks the cache on other models, on Amazon Bedrock and Google Cloud, through a Claude apps gateway (the documentation's term), under a configuration for HIPAA, the United States health privacy law, and when `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` is set. Microsoft Foundry is not in that list, so check before relying on either behavior there.
 - Turning the advisor on or off.
 - Starting a subagent. It has its own separate cache.
 - Loading a skill, entering plan mode, editing files.

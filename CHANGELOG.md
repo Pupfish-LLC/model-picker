@@ -12,7 +12,106 @@ Version numbers:
 
 The guidance is reviewed in full every week. In a week where nothing needed to change, only the review date and the version move. Those weeks are listed on the one line below, with the version published that week, and get no entry of their own.
 
-Since 2.1.1: none yet.
+Since 2.1.2: none yet.
+
+## [2.1.2] - 2026-12-02
+
+No pick changes. Claude Code versions 2.1.329 to 2.1.335 fixed several ways an agent could run on the wrong model or effort, so the advised minimum version moves from 2.1.327 to 2.1.330 where agent files pin their own models. The short model names on cloud providers changed. Three results from outside Anthropic are recorded as evidence, each labeled as third party, and none of them moves a pick. Some of Anthropic's pages could not be read this week, and the facts that rest on them are marked as not rechecked.
+
+### Should you change what you use?
+
+- **No pick changes.** Every pick in the table is the same as in 2.1.1. So are the three payment situations and the eight agent templates.
+- **If your Claude Code agent files pin their own models.** Use Claude Code 2.1.330 or later. The advice was 2.1.327. Version 2.1.330 fixed two things that could put an agent on the wrong model or file, and it carries one fix from 2.1.329.
+  - In plan mode, with the model setting `opusplan` or `haiku`, a subagent's own subagents and forks could run on the plan-mode model.
+  - When two user or project agent files declared the same name, which one was used could depend on the order the files were found. Keep one file for each agent name.
+  - From 2.1.329, an effort passed when starting a named teammate in an agent team is no longer ignored.
+- **Three narrower cases need a later version.** Updating to the newest version covers all of them.
+  - A permission rule on subagent models, such as `Agent(model:*)`: 2.1.331.
+  - Hooks or shell commands that read the effort level: 2.1.333.
+  - A subagent model set in a project's settings and used in Claude Desktop's Code tab: 2.1.335.
+- **If you use Claude Code through Amazon Bedrock, Google Cloud or Microsoft Foundry.** Keep using full model IDs. From 2.1.332 the short name `sonnet` means Sonnet 5.5 on Google Cloud and Microsoft Foundry and stays at Sonnet 4.5 on Amazon Bedrock. `opus` means Opus 5.5 on Microsoft Foundry.
+- **If you switch models from the Claude mobile app or claude.ai.** From 2.1.332 the effort level you saved for the previous model is kept when none is saved for the new one. Check the level with `/effort` after such a switch.
+- **If a skill of yours has a `model:` line.** The advice is unchanged. Do not use one in the middle of a long session. From 2.1.330, when Claude runs such a skill, other than one set to `context: fork`, subagents, forks, compaction and `/recap` stay on the session's model. Whether this covers a skill the user starts by typing its name is not stated. The changelog does not say the turn itself stops switching.
+- **If an agent file of yours sets `autoCompactWindow`.** From 2.1.334 Claude Code's own setting compacts a conversation near 400,000 tokens on most current models with a one-million-token context window, and the change is rolling out. A value in the agent file makes that agent compact earlier only when it is below that.
+
+### Changed: Claude Code setup
+
+From the Claude Code changelog in Anthropic's documentation, https://code.claude.com/docs/en/changelog, published by Anthropic and read on 2026-12-02. The newest version listed was 2.1.335. The page dates that version December 3, 2026, one day after it was read. Each quote is the changelog's entry. The detail is in `claude-code-setup.md`, sections 4, 5, 8, 9 and 11.
+
+- **The advised version where agent files pin models is now 2.1.330**, in section 5. It has every fix listed below that changes which model, effort or agent file an agent runs on in a terminal. The fixes that move it from 2.1.327:
+  - 2.1.329 "Fixed the Agent tool's `effort` parameter being ignored for named teammates in agent teams".
+  - 2.1.330 "Fixed a subagent's own subagents and forks running on the plan-mode model in plan mode under `opusplan` or `haiku`".
+  - 2.1.330 "Fixed the choice between two user or project agent files declaring the same name depending on the order the file search listed them". The entry does not say which file is used now.
+- **Narrower fixes**, also in section 5.
+  - 2.1.331 "Fixed a permission rule on a subagent's model, such as `Agent(model:*)`, blocking Claude's follow-up message to a subagent started on this version with no model named".
+  - 2.1.333 "Fixed subagents reporting the main conversation's effort level to hooks and shell commands after a model fallback". Section 8 now says not to go by hooks or shell commands on older versions.
+  - 2.1.335 "Fixed a Haiku, Sonnet or Opus subagent model set in a project's settings not applying in Claude Desktop's Code tab".
+- **A subagent's model fallback carries over**, in section 4. 2.1.330 "Changed a subagent's model fallback to carry over: agents with no model and forks it then starts run on the fallback, and the agents they start use its Bedrock region". An agent whose file names a model is not in that wording. The entry does not say what causes a fallback.
+- **Skills with a `model` setting**, in section 9 and in `plans-and-costs.md`, section 5. 2.1.330 "Changed skills that Claude runs with a `model` setting, other than `context: fork` skills, to leave subagents, forks, compaction and `/recap` on the session's model". Both files still say that such a skill switches models for its turn, because the entry does not say otherwise.
+- **Effort after a model switch made from an app**, in section 9. 2.1.332 "Changed model switches from the Claude mobile app or claude.ai to keep the effort level you saved for the previous model when none is saved for the new one".
+- **Short names on cloud providers**, in section 11. The earlier line, that `sonnet` and `haiku` resolve to the 4.5 or 4.6 versions there, is replaced.
+  - 2.1.332 "Changed the `sonnet` model alias on Google Cloud's Agent Platform and Microsoft Foundry to Sonnet 5.5, and Foundry's `opus` alias to Opus 5.5; `sonnet` on Amazon Bedrock stays at Sonnet 4.5". An alias is a short name.
+  - 2.1.332 "Fixed the `sonnet` alias on Bedrock Mantle resolving to Haiku 4.5: it now means Sonnet 5, not Sonnet 5.5, and an account without Sonnet 5 gets an error, so enable it first". Bedrock Mantle is the changelog's term.
+  - 2.1.332 "Changed the default model on Microsoft Foundry to Sonnet 5.5: deploy `claude-sonnet-5-5`, or set `ANTHROPIC_DEFAULT_SONNET_MODEL` to a model you have deployed".
+  - Anthropic's model deprecations page, https://platform.claude.com/docs/en/about-claude/model-deprecations, read on 2026-12-02, says of Sonnet 4.5: "This model was retired on Anthropic-operated platforms on November 30, 2026. It is available as a deprecated model on Amazon Bedrock (`bedrock-runtime`)." So `sonnet` on Amazon Bedrock points to a deprecated model.
+  - The entries do not say what `haiku` means on those providers. That part stands as last read from the documentation in November.
+- **Automatic compaction**, in section 4, beside the `autoCompactWindow` agent field. 2.1.334 "Changed auto-compact's per-model auto setting to near 400K on most current 1M models, `-p` and SDK runs too (rolling out; on now with third-party providers or telemetry off); see `/autocompact`". In plain words, where nothing sets a window, Claude Code now compacts a conversation near 400,000 tokens on most current models with a one-million-token context window. The change is rolling out. An `autoCompactWindow` value makes an agent compact earlier only when it is below that automatic setting.
+- **Setup step 3** now says to check the `name:` line of existing agent files, because two files that declare the same name compete.
+
+### Added: evidence from outside Anthropic
+
+None of this is published by Anthropic. Each item is labeled in `evidence.md` as third party, and none changes a pick.
+
+- **Cognition's FrontierCode board**, read on 2026-12-02, in `evidence.md`, section 2, kept apart from the system card table.
+  - The board shows each model at its best effort: Fable 5.2 at xhigh 50.2% at $17.73 per rollout, Opus 5.5 at max 47.3% at $12.82, Sonnet 5.5 at max 42.2% at $19.94 and Haiku 5.5 at max 28.9% at $0.37.
+  - The board's changelog says that on Nov 11, 2026 "All results are rescored." Its scores are 1.1 to 1.8 points above the system card's for the same settings. So the per-effort table in section 2, from the system card of 2026-11-09, uses scores from before that rescoring. The board gives no rescored figures by effort in text.
+  - Fable 5.2's cost on the board is still 25 percent above the system card's $14.19, as noted in earlier versions. The plugin keeps the system card's cost.
+  - Fable 5.2 at xhigh still has the top score among the Claude models. Its lead over Opus 5.5's best is 2.9 points on the board, against 3.6 in the system card.
+- **A one-account test of plan limits**, in `evidence.md`, section 12, beside the open question on how much faster Fable draws plan limits than Opus. Third party, one account and one task: bestagent.dev, published 2026-11-12, read 2026-12-02. On one Max plan account, each of three Fable 5.2 runs of a coding task moved the five-hour limit meter by 6 points, and the three Opus 5.5 runs moved it by 1, 2 and 1. The meters show whole points, and the weekly meter moved too little to compare. It is a lead, not a rate. The question stays open.
+- **Fable 5.2 by effort on a third-party index**, in `evidence.md`, section 12. Third party and second-hand: Artificial Analysis's Coding Agent Index v2.1, as reported by tproger.ru and alphasignal.ai, both read on 2026-12-02. Artificial Analysis's own page shows the values only in charts, and the read returned no numbers, so the figures were not checked at the source.
+  - As reported, Claude Code with Fable 5.2 scored 48.0 at low for $2.49 per task, 53.0 at medium for $2.89, 58.2 at high for $7.51, 58.5 at xhigh for $15.47 and 55.7 at max for $44.22.
+  - That points toward medium over low, and it shows xhigh level with high for about twice the cost.
+  - The published FrontierCode 2.0 figures show xhigh 3.8 points above high, so the two sources disagree. The pick for the highest stakes stays Fable 5.2 at xhigh, and the question is now listed as open.
+
+### Updated facts
+
+- Web search costs $10 per 1,000 searches, plus standard token costs for search-generated content (published by Anthropic, pricing page, read 2026-12-02). `plans-and-costs.md`, section 1, records it for the first time. It does not change a pick.
+- The Claude Code changelog is now read from Anthropic's documentation, https://code.claude.com/docs/en/changelog. Earlier reviews read it on GitHub.
+- Source dates. The pricing page, help articles 15424964 and 17506494, the Claude Code changelog, the Claude Platform release notes, the model deprecations page and Anthropic's news page were read on 2026-12-02. Rows of the cost guide were compared that day and matched.
+- The review date is 2026-12-02 in the skill, the readme and every reference file.
+
+### Not rechecked this week
+
+These pages could not be read on 2026-12-02. No fact that rests on them was changed, and the files mark those facts as not rechecked that day.
+
+- Help article 11145838, "Use Claude Code with your Pro, Max, or Ultra plan".
+- Anthropic's plan pricing page, https://claude.com/pricing. So the conflict over self-serve Enterprise, recorded in 2.1.1, is still open.
+- Five pages of the Claude Code documentation: model configuration, subagents, the advisor, prompt caching and costs. So it is still not known whether those pages show Fable 5.2, and the conflict recorded in 2.1.1 is still unresolved.
+- An Anthropic help article on the Ultra plan, 17728952. The plugin does not cite it.
+
+### Not changed
+
+- Every pick, the payment situations, the eight agent templates, the model IDs and the rules that decide close calls.
+- The way the picker decides. The three questions in `MAINTAINING.md` were asked and each answer was no: no new plan, seat type, effort level, price condition or way to pay was found.
+- Prices. Anthropic's pricing page was read again on 2026-12-02 and every figure matched.
+- The lineup. Anthropic's news page showed no Claude model newer than the 2026-11-09 release. Anthropic's model deprecations page, read on 2026-12-02, lists all four covered models as active, with the earliest retirement not sooner than 2027-09-22, for Opus 5.5.
+- Plan rules. Help articles 15424964 and 17506494, read on 2026-12-02, matched `plans-and-costs.md`. The Fable limit resets for Max, Ultra and premium seats still expire on 2027-03-08.
+- The minimum Claude Code version for Fable 5.2 is still 2.1.321.
+- The open questions in `evidence.md`, section 12. They were rechecked and none had closed.
+- No issues were open on the repository.
+
+### Known gaps
+
+- The pages listed under "Not rechecked this week".
+- The Artificial Analysis figures are second-hand. A reading of its own charts would settle them.
+- FrontierCode 2.0 was rescored after the system card, and no rescored figures by effort are available in text. The step prices in `evidence.md`, section 2, rest on the earlier scores.
+- Whether Fable 5.2 at xhigh earns its cost over high on the highest-stakes work is a new open question.
+- How much faster Fable uses the shared weekly limit than Opus, and how plans weigh the other models against each other, were still unpublished in the pages read on 2026-12-02.
+- Whether Fable 5.2 was added automatically on Enterprise plans on 2026-11-16 is still not verified.
+- Three Fable 5.2 statements were last confirmed from the documentation on 2026-11-12: medium as its default effort in Claude Code, the advisor rule, and that changing effort keeps the prompt cache.
+- The reason the changelog page dates 2.1.335 a day after it was read is not known.
+- The `context: fork` skill setting, which the 2.1.330 entry excepts, was not looked up.
+- Several behaviors above rest on one changelog line each and were not tested.
 
 ## [2.1.1] - 2026-11-19
 

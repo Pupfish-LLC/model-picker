@@ -7,7 +7,7 @@ description: Use for choosing a Claude model and effort level for a task, an age
 
 Pick the Claude model and effort level that fits the work, the stakes and the way the person pays. The aim is the cheapest pick that still gets the work right the first time. A pick that is too large wastes money or plan allowance. A pick that is too small costs more in the end, because failed attempts and rework are not free.
 
-**Last reviewed: 2026-11-19.** Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+**Last reviewed: 2026-12-02.** Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 
 Every score and cost behind this guidance is Anthropic's published figure or a reading of an Anthropic chart, not a measurement on the user's own work. Treat the picks as a well-supported starting point. When a choice is close, say so, and suggest the user measure on their own work.
 

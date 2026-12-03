@@ -2,7 +2,7 @@
 
 > **Use the right Claude model for the job.** Ask Claude which model and effort level a piece of work needs, and get one clear pick with the reason behind it.
 
-Current as of **2026-11-19**. Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+Current as of **2026-12-02**. Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 
 The best model choices are reevaluated every week, so [update the plugin](#how-it-stays-current) now and then to get the latest picks.
 
@@ -110,7 +110,7 @@ If you are not sure, open the `/model` picker in Claude Code. "Requires usage cr
 
 The Free plan is outside these picks. It has no Opus, no Fable and no Claude Code.
 
-The plan rules are from Anthropic's help pages, read on 2026-11-09, 2026-11-12 and 2026-11-19. The `/model` label is from the Claude Code documentation, read on 2026-11-09 and 2026-11-12. The Free plan facts are from Anthropic's plan pricing page, read on 2026-11-09. The sources are in [`plans-and-costs.md`](skills/model-picker/references/plans-and-costs.md).
+The plan rules are from Anthropic's help pages, read on 2026-11-09, 2026-11-12 and 2026-11-19 and, for help articles 15424964 and 17506494, 2026-12-02. The `/model` label is from the Claude Code documentation, read on 2026-11-09 and 2026-11-12. The Free plan facts are from Anthropic's plan pricing page, read on 2026-11-09. The sources are in [`plans-and-costs.md`](skills/model-picker/references/plans-and-costs.md).
 
 ## The current picks at a glance
 
