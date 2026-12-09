@@ -1,6 +1,6 @@
 # Evidence behind the picks
 
-Last reviewed 2026-12-02. Some of Anthropic's pages could not be read that day. Section 13 says which, and each source there carries the dates it was read. Third-party results added at this review are in sections 2 and 12, kept apart from Anthropic's figures.
+Last reviewed 2026-12-09. The pages of Anthropic's that could not be read on 2026-12-02 could be read that day. Section 13 lists each source with the dates it was read. Third-party results are labeled where they appear and kept apart from Anthropic's figures. The one added at this review is in section 3.
 
 ## Contents
 
@@ -69,7 +69,7 @@ Readings:
 
 ### Third party: Cognition's board on 2026-12-02
 
-Source: Cognition's FrontierCode board, https://cognition.com/frontiercode, read 2026-12-02. Reported by a third party, not by Anthropic. These figures are kept apart from the table above on purpose. Do not merge the two.
+Source: Cognition's FrontierCode board, https://cognition.com/frontiercode, read 2026-12-02. Reported by a third party, not by Anthropic. These figures are kept apart from the table above on purpose. Do not merge the two. The board was read again on 2026-12-09, when its figures were the same as in this section.
 
 The board's table has one row for each model, at the effort that scored best. Its other effort points are on a chart with no values in the page's text.
 
@@ -87,7 +87,7 @@ The board's table has one row for each model, at the effort that scored best. It
 - Fable 5.2's cost on the board is still 25 percent above the system card's $14.19, as it was on 2026-11-09 (the last reading above). Keep using the system card's cost.
 - Among the Claude models Fable 5.2 at xhigh still has the top score. Its lead over Opus 5.5's best is 2.9 points on the board, against 3.6 in the system card. A gap of 2.9 points is inside the two or three points that section 1 treats as noise.
 - New to this section: Sonnet 5.5 and Haiku 5.5 on FrontierCode 2.0. Sonnet 5.5's best effort is max, and there it costs more per rollout than Opus 5.5 at max and scores 5.1 points lower. Haiku 5.5's best score is 18.4 points below Opus 5.5's, at about a thirty-fifth of the cost.
-- The board's newest changelog entry was dated Nov 24, 2026.
+- On 2026-12-02 the board's newest changelog entry was dated Nov 24, 2026.
 
 ## 3. Terminal-Bench 4.0: score against cost per attempt
 
@@ -121,6 +121,27 @@ Readings:
 - Opus 5.5 at high is a good step on both charts (about $0.15 a point here and $0.16 on FrontierCode 2.0). That is why it is the default without Fable. Section 5 adds three benchmarks with published figures for the same step.
 - Opus 5.5's effort curve differs by task. On FrontierCode 2.0 it gains most from high to xhigh. Here it gains most from low to medium and flattens after high. Any effort choice made from one chart is softer than it looks.
 
+### Third party: the Terminal-Bench leaderboard on 2026-12-09
+
+Source: the Terminal-Bench leaderboard, https://www.tbench.ai/leaderboard, read 2026-12-09. Reported by a third party, not by Anthropic. The leaderboard is for version 4.1 of the benchmark. The table above is from version 4.0, so do not compare scores between the two.
+
+The leaderboard lists many models and agents. The entries for the four covered models, each run in Claude Code, are all at max effort, and each covered model has one entry. The leaderboard shows a margin beside each score.
+
+| Model, at max | Score | Margin shown |
+| --- | --- | --- |
+| Opus 5.5 | 65.8% | plus or minus 3.1 |
+| Fable 5.2 | 65.8% | plus or minus 2.8 |
+| Sonnet 5.5 | 63.9% | plus or minus 3.0 |
+| Haiku 5.5 | 40.0% | plus or minus 3.6 |
+
+- The leaderboard's date column is headed "RELEASE DATE". It does not say when each run was made.
+- The leaderboard shows a cost for each entry. Those costs are not recorded here. They are a third party's totals, not costs per task, so they cannot be compared with Anthropic's cost per attempt in the table above.
+- Each covered model appears at one effort level only, so the leaderboard says nothing about which effort to pick.
+- Older Claude models have entries in Claude Code at other levels, such as Fable 5.1 at xhigh (57.6%) and Opus 5 at xhigh (53.3%). They are not in the table because the plugin does not cover them.
+- Opus 5.5 and Fable 5.2 have the same score, and Sonnet 5.5 is 1.9 points below them, which is inside the margins shown. Haiku 5.5 is about 24 to 26 points below the other three.
+- On Anthropic's version 4.0 chart Sonnet 5.5 at max had the top score. On this version 4.1 leaderboard it does not lead the Claude models. The versions differ, so this is a caution about the exception for Sonnet 5.5 at max in section 10, not a contradiction of it.
+- It moves no pick.
+
 ## 4. Other cost findings from the Fable 5.2 release
 
 All published by Anthropic in the release text. They support the pattern that Fable 5.2 at low or medium effort often matches Opus 5.5's best.
@@ -132,7 +153,7 @@ All published by Anthropic in the release text. They support the pattern that Fa
 
 ## 5. Anthropic's cost guide: scores and costs by effort
 
-Source: Anthropic, "Optimizing for cost and intelligence", https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence, read 2026-11-12. Read again on 2026-11-19, when the figures matched this section. On 2026-12-02 the rows that were compared matched as well, and the page showed no new guidance. Unless a line says otherwise, every figure in this section is published by Anthropic in that page's text, tables or benchmark notes.
+Source: Anthropic, "Optimizing for cost and intelligence", https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence, read 2026-11-12. Read again on 2026-11-19, when the figures matched this section. On 2026-12-02 the rows that were compared matched as well, and the page showed no new guidance. On 2026-12-09 the guidance and every figure that was compared were unchanged. Unless a line says otherwise, every figure in this section is published by Anthropic in that page's text, tables or benchmark notes.
 
 How to read these figures:
 
@@ -392,7 +413,7 @@ What this means for picking:
 | Dropped | Why | Exception |
 | --- | --- | --- |
 | Fable 5.1, every effort | Below Fable 5.2 at every cost on FrontierCode 2.0 and on every row of the release table, at a higher price per token | None |
-| Any model at max, as a default | No better than xhigh, often worse, for 1.5 to 3 times the cost | Sonnet 5.5 at max has Terminal-Bench 4.0's top score (70.6%, against 61.5% at xhigh). On FrontierCode 1.1 its max fell below its xhigh. Third party: on Cognition's FrontierCode 2.0 board, read 2026-12-02, Sonnet 5.5 at max scored 5.1 points below Opus 5.5 at max and cost more (section 2). Consider it only for long command-line work that changes no repository, and test first. Anthropic also suggests max for very hard problems such as finding security flaws, with the advice to test before adopting it widely |
+| Any model at max, as a default | No better than xhigh, often worse, for 1.5 to 3 times the cost | Sonnet 5.5 at max has Terminal-Bench 4.0's top score (70.6%, against 61.5% at xhigh). On FrontierCode 1.1 its max fell below its xhigh. Third party: on Cognition's FrontierCode 2.0 board, read 2026-12-02, Sonnet 5.5 at max scored 5.1 points below Opus 5.5 at max and cost more (section 2). Third party: on the Terminal-Bench 4.1 leaderboard, read 2026-12-09, Sonnet 5.5 at max was 1.9 points below Opus 5.5 and Fable 5.2 at max, inside the margins shown (section 3). Consider it only for long command-line work that changes no repository, and test first. Anthropic also suggests max for very hard problems such as finding security flaws, with the advice to test before adopting it widely |
 | Fable 5.2 at low | On FrontierCode 2.0, medium costs about $0.38 more per task for 3.4 points. On the defect-search benchmark, medium costs 6 percent more for 1.1 points. The case is weaker than it was: on the internal agentic-coding benchmark and on DeepResearch Bench II, medium scored no measurably higher than low for about 30 and 45 percent more (published). Open in section 12 | Short reasoning and lookup questions, where Anthropic shows low matching Opus's best |
 | Sonnet 5.5 at low | Medium costs a few cents more for about 9 more points | None |
 | Sonnet 5.5 at xhigh | Opus 5.5 at high is cheaper and scores higher on Terminal-Bench 4.0 | None |
@@ -412,13 +433,15 @@ What this means for picking:
 - Tune one model before adding a second. Anthropic's cost guide says to sweep effort on the current model first and to "build a pairing only if it beats the single model's whole curve of score against spend".
 - Agents earn their tokens in four cases: parallel work, keeping noisy output out of the main session, unbiased review, and review limited to read-only tools. On the same or a smaller model they give parallelism or fresh eyes, not a better answer.
 - Agent teams use about seven times the tokens of a single session when teammates run in plan mode. Anthropic suggests Sonnet for teammates and small teams.
-- **The output cap for agent work.** Published by Anthropic in its cost guide, read 2026-11-19: "Set `max_tokens` to 64,000 for agentic work, or to 128,000, the maximum, when a single cut-off attempt is costly." `max_tokens` is the setting on a Claude Platform request that caps the tokens in one response. Anthropic's figures are from its "internal repository-task benchmark", with each model at its default effort. Fable 5.2 with `max_tokens` at 16,384 had 85 percent of attempts cut off and solved 20.3 percent, against 77.4 percent at 64,000. Opus 5.5 at 16,384 had 25 percent of attempts cut off and solved 57.6 percent, against 75.6 percent at 64,000. The 16,384 figures average two runs. The 64,000 figures are single runs. This is a different benchmark from the internal agentic-coding benchmark in section 5, which ran with a cap of 128,000, so do not set these scores beside that table. The advice matters to applications that call the Claude Platform directly. It is not known whether it was on the page when it was read on 2026-11-12.
+- **The output cap for agent work.** Published by Anthropic in its cost guide, read 2026-11-19: "Set `max_tokens` to 64,000 for agentic work, or to 128,000, the maximum, when a single cut-off attempt is costly." `max_tokens` is the setting on a Claude Platform request that caps the tokens in one response. Anthropic's figures are from its "internal repository-task benchmark", with each model at its default effort. Fable 5.2 with `max_tokens` at 16,384 had 85 percent of attempts cut off and solved 20.3 percent, against 77.4 percent at 64,000. Opus 5.5 at 16,384 had 25 percent of attempts cut off and solved 57.6 percent, against 75.6 percent at 64,000. The 16,384 figures average two runs. The 64,000 figures are single runs. The same table, read 2026-12-09, has a row for each model at 128,000 and gives a cost per solved task at list prices. Fable 5.2 at 128,000 had no attempts cut off and solved 78.2 percent, at $24.52 per solved task, against $24.42 at 64,000. Opus 5.5 at 128,000 had no attempts cut off and solved 68.9 percent, at $5.94 per solved task, against $5.38 at 64,000. Each 128,000 row is one run. The page says the rows at 16,384 average two runs "and the other rows are one run each". Opus 5.5 solved fewer tasks at 128,000 than at 64,000. Anthropic notes that no attempt was cut off at either cap, "so the cap does not explain" the difference. Compare these costs only within that table. This is a different benchmark from the internal agentic-coding benchmark in section 5, which ran with a cap of 128,000, so do not set these scores beside that table. The advice matters to applications that call the Claude Platform directly. It is not known whether it was on the page when it was read on 2026-11-12.
 
 ## 12. Open questions
 
-Rechecked at the 2026-11-19 review and again at the 2026-12-02 review. None of the open questions below had closed. One question was added on 2026-12-02. Third-party leads that bear on three of the questions are recorded after the lists. They are leads, not answers.
+Rechecked at the 2026-11-19 review, the 2026-12-02 review and the 2026-12-09 review. None of the open questions below had closed. One question was added on 2026-12-02. Third-party leads that bear on three of the questions are recorded after the lists. They are leads, not answers.
 
-- How much faster Fable draws the shared weekly limit than Opus. This is not published. Anthropic says only that Fable models use plan limits "faster than other Claude models". Until it is known, Fable work cannot be priced in plan allowance, only in dollars per task. This is one reason included plans default to Opus 5.5 at high.
+Two questions kept in other files moved on 2026-12-09. Which payment situation self-serve Enterprise falls in is closed. It is situation 2, pay per token (`plans-and-costs.md`, section 3). Where the `CLAUDE_CODE_SUBAGENT_EFFORT` variable sits in the order that decides a subagent's effort is partly answered (`claude-code-setup.md`, section 4).
+
+- How much faster Fable draws the shared weekly limit than Opus. This is not published, and was still not published in the pages read on 2026-12-09. Anthropic says only that Fable models use plan limits "faster than other Claude models". Until it is known, Fable work cannot be priced in plan allowance, only in dollars per task. This is one reason included plans default to Opus 5.5 at high.
 - How the weekly limit weighs Opus, Sonnet and Haiku tokens against each other.
 - Sonnet 5.5's knowledge-work cost by effort, which would settle high against medium for research. Partly answered on 2026-11-12: DeepResearch Bench II gives a cost for high ($1.13 per task). Medium was not run.
 - Haiku 5.5's cost by effort from Anthropic's own charts. Partly answered on 2026-11-12: the cost guide has figures for medium, and none for the other levels.
@@ -446,7 +469,7 @@ Third-party leads recorded at the 2026-12-02 review. None is from Anthropic. Non
   - Its limits. The meters show whole points. In the article's words, "A move of 6 points on a whole-point meter can mean anything from just over 5 to just under 7." It is one account, one plan, one task and one effort level.
   - What it is: one outside reading of the five-hour limit, in which the Fable 5.2 runs used more of it than the Opus 5.5 runs. That agrees in direction with Anthropic's statement that Fable uses limits faster. What it is not: a rate, or a reading of the weekly limit, which moved too little to compare. The question stays open.
 - **Fable 5.2 by effort on a third-party index** (the questions on Fable 5.2 at low and at xhigh, above). Third party and second-hand: Artificial Analysis's Coding Agent Index v2.1, as reported by tproger.ru on 2026-11-15 (in Russian, last edited 2026-11-29), https://tproger.ru/news/claude-fable-5-2-i-opus-5-5-vozglavili-rejting-ii-agentov-dlya-ko, and, for the costs from medium to max with rounded scores, by alphasignal.ai on 2026-11-14, https://alphasignal.ai/news/artificial-analysis-frontiercode-2-0-drops-coding-agent-scores-by-16-points. Both were read on 2026-12-02.
-  - Not checked at the source. Artificial Analysis's own page, https://artificialanalysis.ai/agents/coding-agents, read on 2026-12-02, shows these values only in charts, and the read returned no numbers.
+  - Not checked at the source. Artificial Analysis's own page, https://artificialanalysis.ai/agents/coding-agents, read on 2026-12-02, shows these values only in charts, and the read returned no numbers. It was the same on 2026-12-09.
   - What the index is, by those reports: three benchmarks with equal weight, one of them a version of FrontierCode 2.0. So it is not independent of section 2. Costs are per task at pay-per-token prices.
   - The figures, for Claude Code with Fable 5.2, as index score and cost per task: low 48.0 at $2.49, medium 53.0 at $2.89, high 58.2 at $7.51, xhigh 58.5 at $15.47 and max 55.7 at $44.22. The reports give Opus 5.5 at max as 58.2 at $12.61 and Sonnet 5.5 at max as 56.3 at $11.40, and no other effort level for either.
   - On low against medium for Fable 5.2: medium scored 5.0 points higher for $0.40 more per task. That points toward keeping medium.
@@ -466,39 +489,42 @@ Closed at the 2026-11-09 review. The details and sources are in `plans-and-costs
 - Anthropic, Claude Fable product page: https://www.anthropic.com/claude/fable (still showed Fable 5.1 to an automated fetch on 2026-11-09)
 - Anthropic, Introducing Claude Sonnet 5.5 (2026-09-28): https://www.anthropic.com/news/claude-sonnet-5-5
 - Anthropic, Introducing Claude Haiku 5.5 (2026-10-07): https://www.anthropic.com/claude-haiku-5-5
-- Anthropic, Optimizing for cost and intelligence: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (read 2026-11-12 and again 2026-11-19. On 2026-12-02 the rows that were compared matched)
+- Anthropic, Optimizing for cost and intelligence: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (read 2026-11-12 and again 2026-11-19. On 2026-12-02 the rows that were compared matched. On 2026-12-09 the guidance and every figure that was compared were unchanged)
 - Anthropic, models overview: https://platform.claude.com/docs/en/about-claude/models/overview (read 2026-11-12)
-- Anthropic, pricing: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-09, 2026-11-12, 2026-11-19 and 2026-12-02)
-- Anthropic, model deprecations: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-02, when it listed all four covered models as active)
-- Anthropic, news: https://www.anthropic.com/news (read 2026-12-02, when it showed no Claude model newer than the 2026-11-09 release)
-- Anthropic help center, Claude Fable models on your plan: https://support.claude.com/en/articles/15424964 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, 2026-11-19 and 2026-12-02)
-- Anthropic help center, Claude Fable 5.2 launch offers: https://support.claude.com/en/articles/17506494 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, again 2026-11-19 after the offer on Pro and standard Team seats ended on 2026-11-16, and again 2026-12-02)
-- Anthropic help center, Use Claude Code with your Pro, Max, or Ultra plan: https://support.claude.com/en/articles/11145838 (read 2026-11-09, first from a summary, then in full, and read again 2026-11-12 and 2026-11-19. Could not be read on 2026-12-02)
-- Anthropic help center, Manage usage credits for paid Claude plans: https://support.claude.com/en/articles/12429409 (read 2026-11-09, 2026-11-12 and 2026-11-19)
-- Anthropic, plan pricing page: https://claude.com/pricing (read 2026-11-09, first from a summary, then in full, and read again 2026-11-19. Could not be read on 2026-12-02)
+- Anthropic, pricing: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-09, 2026-11-12, 2026-11-19, 2026-12-02 and 2026-12-09)
+- Anthropic, model deprecations: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-02 and 2026-12-09. Each time it listed all four covered models as active. On 2026-12-09 it gave these dates before which a model will not be retired: Opus 5.5 2027-09-22, Sonnet 5.5 2027-09-28, Haiku 5.5 2027-10-07 and Fable 5.2 2027-11-09)
+- Anthropic, news: https://www.anthropic.com/news (read 2026-12-02 and 2026-12-09. Each time it showed no Claude model newer than the 2026-11-09 release)
+- Anthropic help center, Claude Fable models on your plan: https://support.claude.com/en/articles/15424964 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, 2026-11-19, 2026-12-02 and 2026-12-09)
+- Anthropic help center, Claude Fable 5.2 launch offers: https://support.claude.com/en/articles/17506494 (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, 2026-11-19, 2026-12-02 and 2026-12-09)
+- Anthropic help center, Use Claude Code with your Pro, Max, or Ultra plan: https://support.claude.com/en/articles/11145838 (read 2026-11-09, first from a summary, then in full, and read again 2026-11-12 and 2026-11-19. Could not be read on 2026-12-02. Read again 2026-12-09)
+- Anthropic help center, Use Claude Code with your Team or Enterprise plan: https://support.claude.com/en/articles/11845131 (read 2026-12-09)
+- Anthropic help center, Manage usage credits for paid Claude plans: https://support.claude.com/en/articles/12429409 (read 2026-11-09, 2026-11-12, 2026-11-19 and 2026-12-09)
+- Anthropic, plan pricing page: https://claude.com/pricing (read 2026-11-09, first from a summary, then in full, and read again 2026-11-19. Could not be read on 2026-12-02. Read again 2026-12-09)
 - Anthropic, Choosing a Claude model and effort level in Claude Code (2026-07-07): https://claude.com/blog/claude-model-and-effort-level-in-claude-code
 - Anthropic, The advisor strategy (2026-04-09): https://claude.com/blog/the-advisor-strategy
 - Claude Code changelog, in the documentation: https://code.claude.com/docs/en/changelog (read 2026-12-02, when the newest version listed was 2.1.335. The page dates that version December 3, 2026, a day after it was read)
-- Claude Code changelog on GitHub, the address earlier reviews used: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (read 2026-11-12, when the newest version listed was 2.1.323. Read again 2026-11-19, when the newest version listed was 2.1.328)
-- npm registry, publish dates of Claude Code versions (read 2026-11-19): 2.1.325 on 2026-11-13, 2.1.326 on 2026-11-16, 2.1.327 on 2026-11-17 and 2.1.328 on 2026-11-18
-- Claude Code documentation, model configuration: https://code.claude.com/docs/en/model-config (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, when it covered Fable 5.2. See the note below this list for 2026-11-19. Could not be read on 2026-12-02)
-- Claude Code documentation, subagents: https://code.claude.com/docs/en/sub-agents (read 2026-11-09 and again 2026-11-12. Could not be read on 2026-12-02)
+- Claude Code changelog on GitHub: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (read 2026-11-12, when the newest version listed was 2.1.323. Read again 2026-11-19, when the newest version listed was 2.1.328. Read again 2026-12-09, when the newest version listed was 2.1.341)
+- The registry of npm, the Node package manager, where Claude Code versions are published. Publish dates (read 2026-11-19): 2.1.325 on 2026-11-13, 2.1.326 on 2026-11-16, 2.1.327 on 2026-11-17 and 2.1.328 on 2026-11-18. Read 2026-12-09: 2.1.336 on 2026-12-03, 2.1.337 on 2026-12-04, 2.1.339 on 2026-12-07, 2.1.340 on 2026-12-08 and 2.1.341 on 2026-12-09
+- Claude Code documentation, model configuration: https://code.claude.com/docs/en/model-config (read 2026-11-09, re-verified 2026-11-09, read again 2026-11-12, when it covered Fable 5.2. See the note below this list for 2026-11-19. Could not be read on 2026-12-02. Read again 2026-12-09, when it covered Fable 5.2)
+- Claude Code documentation, subagents: https://code.claude.com/docs/en/sub-agents (read 2026-11-09 and again 2026-11-12. Could not be read on 2026-12-02. Read again 2026-12-09)
 - Claude Code documentation, environment variables: https://code.claude.com/docs/en/env-vars (read 2026-11-12)
-- Claude Code documentation, the advisor: https://code.claude.com/docs/en/advisor (read 2026-11-09, checked again 2026-11-12. Could not be read on 2026-12-02)
-- Claude Code documentation, prompt caching: https://code.claude.com/docs/en/prompt-caching (read 2026-11-09, checked again 2026-11-12. Could not be read on 2026-12-02)
-- Anthropic, Claude Platform release notes: https://platform.claude.com/docs/en/release-notes/overview (read 2026-11-09. Read again 2026-12-02, when nothing found there changed a fact in this plugin)
-- Claude Code documentation, costs: https://code.claude.com/docs/en/costs (read 2026-11-09 and again 2026-11-19. Could not be read on 2026-12-02)
+- Claude Code documentation, the advisor: https://code.claude.com/docs/en/advisor (read 2026-11-09, checked again 2026-11-12. Could not be read on 2026-12-02. Read again 2026-12-09)
+- Claude Code documentation, prompt caching: https://code.claude.com/docs/en/prompt-caching (read 2026-11-09, checked again 2026-11-12. Could not be read on 2026-12-02. Read again 2026-12-09)
+- Anthropic, Claude Platform release notes: https://platform.claude.com/docs/en/release-notes/overview (read 2026-11-09. Read again 2026-12-02 and 2026-12-09. Nothing found there either time changed a pick)
+- Claude Code documentation, costs: https://code.claude.com/docs/en/costs (read 2026-11-09 and again 2026-11-19. Could not be read on 2026-12-02. Read again 2026-12-09)
+- Claude Code documentation, auto mode classifier request charges: https://code.claude.com/docs/en/auto-mode-classifier-billing (read 2026-12-09)
 - Third party, Kingy AI, Fable 5.2 specifications and system-card cost figures: https://kingy.ai/blog/claude-fable-5-2/ (read 2026-11-09)
 - Third party, DataCamp, Haiku 5.5 table: https://www.datacamp.com/blog/claude-haiku-5-5
 - Third party, Beam, Haiku 5.5 effort figures from Artificial Analysis: https://beam.ai/agentic-insights/claude-haiku-5-5-subagents
 - Third party, AI Catchup, Haiku 5.5 CursorBench figures: https://aicatchup.com/news/claude-haiku-5-5
 - Third party, Computing for Geeks, eight-task Haiku 5.5 test: https://computingforgeeks.com/claude-haiku-5-5-released-features-benchmarks/
-- Third party, Cognition, FrontierCode board: https://cognition.com/frontiercode (read 2026-12-02, when its newest changelog entry was dated Nov 24, 2026. The board was also read on 2026-11-09)
+- Third party, Cognition, FrontierCode board: https://cognition.com/frontiercode (read 2026-12-02, when its newest changelog entry was dated Nov 24, 2026. The board was also read on 2026-11-09, and again on 2026-12-09, when its figures were the same as on 2026-12-02)
+- Third party, Terminal-Bench leaderboard, version 4.1: https://www.tbench.ai/leaderboard (read 2026-12-09)
 - Third party, bestagent.dev, one-account test of Fable 5.2 and Opus 5.5 against the five-hour limit (published 2026-11-12): https://bestagent.dev/fable-5-2-vs-opus-5-5-claude-code-limits-2026/ (read 2026-12-02)
 - Third party and second-hand, tproger.ru, figures from Artificial Analysis's Coding Agent Index v2.1 (published 2026-11-15, in Russian): https://tproger.ru/news/claude-fable-5-2-i-opus-5-5-vozglavili-rejting-ii-agentov-dlya-ko (read 2026-12-02)
 - Third party and second-hand, alphasignal.ai, figures from the same index (published 2026-11-14): https://alphasignal.ai/news/artificial-analysis-frontiercode-2-0-drops-coding-agent-scores-by-16-points (read 2026-12-02)
-- Third party, Artificial Analysis, Coding Agent Index: https://artificialanalysis.ai/agents/coding-agents (read 2026-12-02. Its values are in charts, and the read returned no numbers)
+- Third party, Artificial Analysis, Coding Agent Index: https://artificialanalysis.ai/agents/coding-agents (read 2026-12-02 and 2026-12-09. Its values are in charts, and neither read returned numbers)
 
-Not rechecked at the 2026-12-02 review. Help article 11145838, the plan pricing page and five pages of the Claude Code documentation (model configuration, subagents, the advisor, prompt caching and costs) could not be read that day. No fact that rests on them was changed. They keep the dates above.
+Every source in this list that could not be read on 2026-12-02 could be read on 2026-12-09.
 
-A conflict between sources, not resolved at the 2026-11-19 review. On that day the model configuration, subagents, advisor and prompt caching pages of the Claude Code documentation, as fetched, did not show Fable 5.2. On 2026-11-12 the model configuration page covered it. The fetch may have been served an older copy, which is not confirmed. The Fable 5.2 setup facts rest on two sources published by Anthropic and read on 2026-11-19: the Claude Code changelog's 2.1.321 entry and help article 15424964. No fact was changed because of the conflict. The detail is in the note at the top of `claude-code-setup.md`. On 2026-12-02 those four pages could not be read, so the conflict is still unresolved.
+A conflict between sources, recorded at the 2026-11-19 review and resolved on 2026-12-09. On 2026-11-19 the model configuration, subagents, advisor and prompt caching pages of the Claude Code documentation, as fetched, did not show Fable 5.2. On 2026-11-12 the model configuration page had covered it. On 2026-12-02 the four pages could not be read. On 2026-12-09 they could, and the model configuration page covers Fable 5.2 again. No fact was changed because of the conflict. Why the pages did not show Fable 5.2 on 2026-11-19 is not known. The detail is in the note at the top of `claude-code-setup.md`.

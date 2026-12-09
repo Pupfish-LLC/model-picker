@@ -2,7 +2,7 @@
 
 > **Use the right Claude model for the job.** Ask Claude which model and effort level a piece of work needs, and get one clear pick with the reason behind it.
 
-Current as of **2026-12-02**. Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+Current as of **2026-12-09**. Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
 
 The best model choices are reevaluated every week, so [update the plugin](#how-it-stays-current) now and then to get the latest picks.
 
@@ -103,14 +103,14 @@ The second needs the [agent files set up](docs/agent-setup.md) first. It makes e
 The right pick depends on how you pay, so Claude may ask one question:
 
 1. **Fable is included in your plan's weekly limit.** This is Max, Ultra, and premium seats on Team and on legacy seat-based Enterprise plans. Fable can use up to 50 percent of your weekly limit. It draws on the same weekly limit as the other models and uses it faster, so it is not a separate allowance. Opus 5.5 at high effort is the default for substantial work. Fable 5.2 is kept for the highest-stakes work, and for building work where Opus 5.5 clearly tried and was still wrong.
-2. **You pay per token.** This is a key from the Claude Console, a cloud provider, or a usage-based Enterprise plan. Fable 5.2 at medium costs about the same per task as Opus 5.5 at high, so Fable 5.2 at medium is the default for substantial work where Fable is offered.
+2. **You pay per token.** This is a key from the Claude Console, a cloud provider, or a usage-based Enterprise plan, which includes self-serve Enterprise. Fable 5.2 at medium costs about the same per task as Opus 5.5 at high, so Fable 5.2 at medium is the default for substantial work where Fable is offered.
 3. **Fable bills to usage credits, or is not available.** This is Pro, and standard seats on Team and on legacy seat-based Enterprise plans. It also applies when your Fable share is used up, under zero data retention, and where an Enterprise admin has not turned Fable on. Opus 5.5 at high is the default, with Fable saved for the hardest work. If you choose to pay for Fable with usage credits, you pay per token for that work, so case 2 applies to it.
 
 If you are not sure, open the `/model` picker in Claude Code. "Requires usage credits" on the Fable row means the third case. So does a Fable row that is missing or grayed out. No such label, together with a Fable bar on your usage page, means the first.
 
 The Free plan is outside these picks. It has no Opus, no Fable and no Claude Code.
 
-The plan rules are from Anthropic's help pages, read on 2026-11-09, 2026-11-12 and 2026-11-19 and, for help articles 15424964 and 17506494, 2026-12-02. The `/model` label is from the Claude Code documentation, read on 2026-11-09 and 2026-11-12. The Free plan facts are from Anthropic's plan pricing page, read on 2026-11-09. The sources are in [`plans-and-costs.md`](skills/model-picker/references/plans-and-costs.md).
+The plan rules are from Anthropic's help pages, read on 2026-11-09, 2026-11-12, 2026-11-19 and 2026-12-09. The `/model` label is from the Claude Code documentation, read on 2026-11-09, 2026-11-12 and 2026-12-09. The Free plan facts are from Anthropic's plan pricing page, read on 2026-11-09. The sources are in [`plans-and-costs.md`](skills/model-picker/references/plans-and-costs.md).
 
 ## The current picks at a glance
 

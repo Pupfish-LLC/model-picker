@@ -1,6 +1,6 @@
 # Plans, prices and token costs
 
-Last reviewed 2026-12-02. Read again that day: Anthropic's pricing page and help articles 15424964 and 17506494. Could not be read that day, so not rechecked: help article 11145838, the plan pricing page, and the Claude Code documentation pages on costs, model configuration and prompt caching. Every other source keeps the date given beside it. Plan rules and prices change often. When the answer matters, tell the user to check their own usage page and Anthropic's pricing page.
+Last reviewed 2026-12-09. Read again that day: Anthropic's pricing page, its plan pricing page, help articles 11145838, 12429409, 15424964 and 17506494, and the Claude Code documentation pages on costs, model configuration and prompt caching. Help article 11145838, the plan pricing page and those three documentation pages could not be read on 2026-12-02 and could be read again on 2026-12-09. Read for the first time: help article 11845131, on Claude Code with Team and Enterprise plans. Every other source keeps the date given beside it. Plan rules and prices change often. When the answer matters, tell the user to check their own usage page and Anthropic's pricing page.
 
 ## Contents
 
@@ -14,7 +14,7 @@ Last reviewed 2026-12-02. Read again that day: Anthropic's pricing page and help
 
 ## 1. Prices per million tokens
 
-List prices in US dollars, from Anthropic's pricing page, https://platform.claude.com/docs/en/about-claude/pricing. Read again on 2026-11-12, 2026-11-19 and 2026-12-02. Every figure below matched each time.
+List prices in US dollars, from Anthropic's pricing page, https://platform.claude.com/docs/en/about-claude/pricing. Read again on 2026-11-12, 2026-11-19, 2026-12-02 and 2026-12-09. Every figure below matched each time.
 
 | Model | Input | Output | Cache write, 5 minutes | Cache write, 1 hour | Cache read | Batch input | Batch output |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,13 +49,15 @@ Notes:
 
 On a subscription the real currency is the plan's allowance, not dollars.
 
-Unless a line says otherwise, the facts in sections 3 and 4 were read on 2026-11-09 and read a second time the same day to check them. A fact that was read only once says so. Help articles 11145838, 12429409, 15424964 and 17506494 were read again on 2026-11-12, when nothing recorded here had changed. What that reading added is marked 2026-11-12. They were read again on 2026-11-19. What that reading changed is marked 2026-11-19. The main change is that the launch offer on Pro and standard Team seats has ended.
+Unless a line says otherwise, the facts in sections 3 and 4 were read on 2026-11-09 and read a second time the same day to check them. A fact that was read only once says so. Help articles 11145838, 12429409, 15424964 and 17506494 were read again on 2026-11-12, when nothing recorded here had changed. What that reading added is marked 2026-11-12. They were read again on 2026-11-19. What that reading changed is marked 2026-11-19.
 
-The 2026-12-02 review. Articles 15424964 and 17506494 were read again and matched what is recorded here. Article 11145838 and the plan pricing page could not be read that day, so what rests on them was not rechecked on 2026-12-02 and stands as read on 2026-11-19. Article 12429409 keeps its 2026-11-19 date.
+The 2026-12-02 review. Articles 15424964 and 17506494 were read again and matched what is recorded here. Article 11145838 and the plan pricing page could not be read that day.
+
+The 2026-12-09 review. Articles 11145838, 12429409, 15424964 and 17506494 and the plan pricing page, https://claude.com/pricing, were read again and were consistent with what is recorded here. What that reading added or changed is marked 2026-12-09. The main change is that self-serve Enterprise now has a place. It is under "Where Fable is included, and where it bills to usage credits" below.
 
 ### Limits by plan
 
-Source: Anthropic help article 11145838, "Use Claude Code with your Pro, Max, or Ultra plan", https://support.claude.com/en/articles/11145838. It could not be read on 2026-12-02, so this table was not rechecked that day. The Fable share is from article 15424964, below, which was.
+Source: Anthropic help article 11145838, "Use Claude Code with your Pro, Max, or Ultra plan", https://support.claude.com/en/articles/11145838. It could not be read on 2026-12-02. It was read again on 2026-12-09, when it was consistent with this table. The Fable share is from article 15424964, below.
 
 | Plan | Limits |
 | --- | --- |
@@ -66,12 +68,12 @@ Source: Anthropic help article 11145838, "Use Claude Code with your Pro, Max, or
 - These limits are shared between the Claude apps and Claude Code.
 - The name. From version 2.1.312 Claude Code's messages call the five-hour window the "5-hour limit" in place of the "session limit" (Claude Code changelog, read 2026-11-12). The help article still says "five-hour session limit". They are the same limit.
 - The wrap-up allowance (help article 11145838, read 2026-11-12). If the five-hour limit is reached while Claude Code is partway through a response, it may keep working briefly to finish the step in progress, and shows a notice that the usage limit is reached and it is wrapping up. The allowance is small and capped, and the usage counts toward the weekly limit. It does not cover a new message. On Pro it applies up to once per weekly period. On Max it can apply each time the five-hour limit is reached. Anthropic says it is rolling out gradually, so an account may not have it yet. It does not change any pick.
-- Team seats and seat-based Enterprise seats have a per-seat allowance on a rolling five-hour window and a weekly window, sized by seat tier (Claude Code documentation, costs, https://code.claude.com/docs/en/costs, published by Anthropic. Read once on 2026-11-09 and confirmed on 2026-11-19). The costs page says "Teams and Enterprise plans" and does not separate the Enterprise types, so this line is kept to seat-based Enterprise seats.
+- Team seats and seat-based Enterprise seats have a per-seat allowance on a rolling five-hour window and a weekly window, sized by seat tier (Claude Code documentation, costs, https://code.claude.com/docs/en/costs, published by Anthropic. Read once on 2026-11-09, confirmed on 2026-11-19 and read again on 2026-12-09). The costs page says "Teams and Enterprise plans" and does not separate the Enterprise types, so this line is kept to seat-based Enterprise seats. Usage-based Enterprise plans have no per-seat limits (help article 11845131, below).
 - The Free plan is outside this lineup. It has no Opus, no Fable, no Claude Code and no usage credits (Anthropic's plan pricing page, https://claude.com/pricing, read 2026-11-09).
 
 ### Where Fable is included, and where it bills to usage credits
 
-Source: Anthropic help article 15424964, "Claude Fable models on your plan", https://support.claude.com/en/articles/15424964. Read again on 2026-12-02, when the table below still matched it.
+Source: Anthropic help article 15424964, "Claude Fable models on your plan", https://support.claude.com/en/articles/15424964. Read again on 2026-12-02 and 2026-12-09. Each time it was consistent with the table below.
 
 | Plan or seat | How Fable is paid for |
 | --- | --- |
@@ -79,50 +81,45 @@ Source: Anthropic help article 15424964, "Claude Fable models on your plan", htt
 | Pro, standard seats on Team plans, standard seats on legacy seat-based Enterprise plans | Not included in the plan's usage limits. Fable bills to usage credits. Standard Enterprise seats can use Fable only if the organization has enabled usage credits |
 | Usage-based Enterprise plans, and the Claude Platform | Billed at standard API rates |
 
+- Self-serve Enterprise is a usage-based Enterprise plan. So it belongs in the last row of the table and in situation 2, pay per token. Help article 15424964, the source for the table, does not name it. Another help article does. This was closed on 2026-12-09. From 2026-11-19 this file listed it as not confirmed, because two of Anthropic's pages seemed to disagree.
+  - What settles it. Help article 11845131, "Use Claude Code with your Team or Enterprise plan", https://support.claude.com/en/articles/11845131, published by Anthropic and read 2026-12-09, names it: "If your organization is on a usage-based Enterprise plan (including self-serve Enterprise)". It says of those plans that "there are no per-seat usage limits" and that "usage is based on consumption and billed at API rates".
+  - The plan pricing page, https://claude.com/pricing, agrees. As read again on 2026-12-09, Enterprise is $20 per seat per month, billed annually, with a 20-seat minimum, plus usage at API rates. On 2026-11-19 its Enterprise card read "Seat price + usage at API rates".
+  - The sentence on the other side. The Claude Code documentation's costs page says "On Teams and Enterprise plans, usage draws from each member's seat allowance." It still said so on 2026-12-09. That page does not separate the Enterprise types. The help article does, so this file goes by the help article.
+  - One loose end. The costs page also says the `/usage-credits` command is available "In self-serve Enterprise organizations". This file has no explanation for that on a plan with no per-seat limits. It does not change the placement, because usage credits bill at standard API rates as well (section 4).
+  - This places one plan inside an existing situation. The three payment situations are unchanged.
+  - Fable 5.2 on any Enterprise plan still has to be enabled by an admin (below). Where it is not, situation 3 applies.
 - The Fable share is a cap inside the weekly limit. It is not a separate pool. In Anthropic's words: "your use of other models draws from the same usage limits and you can never use more than your weekly limit."
 - The clearest proof is the worked example in help article 17506494 (below): someone who has used 80 percent of the weekly limit, 50 on Fable and 30 on other models, is back at 30 percent after a Fable limit reset.
 - So on an included plan, every piece of Fable work uses up the same weekly limit that Opus, Sonnet and Haiku work draws on, and uses it faster.
 - This is why included plans have their own picks, the Included profile in the skill. Substantial building defaults to Opus 5.5 at high. Fable 5.2 is kept for the highest-stakes work, at xhigh, and, at high, for building work where Opus 5.5 clearly tried and was still wrong. That is the plugin owner's choice, made on 2026-11-09.
 - Help articles 11145838 and 12429409 still say that Max and Ultra have "a separate weekly limit for Fable" (both still did on 2026-11-12). Both were read again on 2026-11-19, and each still said "Max and Ultra plans also have a separate weekly limit for Fable." That fits the facts above if it means the 50 percent cap, which the usage page shows as its own bar. It does not mean a second pool of usage.
 - The plan pricing page agrees (read 2026-11-09). It lists Fable on Max and Ultra as "50% of weekly limits". On Pro it says "Fable, paid with usage credits" on the plan card and "Usage credits" in the comparison table.
-- Confirmed again on 2026-11-19, after the launch offer ended. Help article 15424964 says of Pro plans and standard Team seats: "Fable models aren't included in your plan's usage limits. You can use them with usage credits". The plan pricing page still shows Pro as "Fable, paid with usage credits".
+- Confirmed again on 2026-11-19. Help article 15424964 says of Pro plans and standard Team seats: "Fable models aren't included in your plan's usage limits. You can use them with usage credits". The plan pricing page still shows Pro as "Fable, paid with usage credits".
 - Versions of this plugin before 2.0.0 treated the Fable limit on Max and Ultra as a separate weekly limit and advised spreading work across the two. The help article says otherwise.
-
-### The launch week on Pro and standard Team, now ended
-
-Source: Anthropic help article 17506494, "Claude Fable 5.2 launch offers", https://support.claude.com/en/articles/17506494. Read on 2026-11-09 and 2026-11-12, and again on 2026-11-19, after the offer ended. Read again on 2026-12-02, when it said the same.
-
-- A historical note. From the release on 2026-11-09 through 2026-11-16 at 11:59 pm Pacific time, Pro plans and standard Team seats had Fable included for up to 50 percent of their weekly limits.
-- The offer has ended. In the article's words: "When the week ends, Fable models go back to running on usage credits on Pro plans and standard seats on Team plans." On 2026-11-19 the article showed no new offer and no changed date.
-- Fable on those plans now bills to usage credits, as in the table above. They were in situation 3 during the offer and they stay there.
 
 ### Fable limit resets
 
-Same article, re-verified 2026-11-09 and read again on 2026-11-19 and 2026-12-02. On 2026-12-02 the counts, the eligibility rule and the expiry date below were unchanged.
+Source: Anthropic help article 17506494, "Claude Fable 5.2 launch offers", https://support.claude.com/en/articles/17506494. Read on 2026-11-09 and checked a second time that day. Read again on 2026-11-12, 2026-11-19, 2026-12-02 and 2026-12-09. On 2026-12-09 it was consistent with the counts, the eligibility rule and the expiry date below.
 
 - A reset gives back the usage spent on Fable models against the weekly limit. Usage on other models stays.
 - It also refills the whole five-hour window, on accounts that have one.
 - Max, Ultra and premium seats get 1 reset if subscribed for under 6 months, 2 for 6 to 12 months, and 3 for over 12 months. These resets expire on 2027-03-08 at 11:59 pm Pacific time.
-- Pro and standard Team seats got 1 reset. It expired on 2026-11-16 at 11:59 pm Pacific time (confirmed 2026-11-19).
 - Only accounts with paid billing in place before 2026-11-09 at 10:00 am Pacific time get resets.
+- Self-serve and usage-based Enterprise plans are not eligible for resets, and HIPAA-ready Enterprise plans cannot use them (the same article, read 2026-12-09). HIPAA is the United States health privacy law.
 
 ### Where Fable is not offered
 
 - Under zero data retention, an arrangement where Anthropic does not keep an organization's prompts and responses, Fable 5.2 is not available unless expressly authorized by Anthropic. It needs 30-day data retention (Claude Platform release notes, https://platform.claude.com/docs/en/release-notes/overview).
-- On Enterprise plans, Fable 5.2 stays off until an admin enables it. Help article 15424964, read 2026-11-19, states the policy: "Seven days after launch, it's added to every role that has any Fable model enabled, and any default set to a Fable model moves to Fable 5.2, unless an admin opts out first." By that policy the addition was due on 2026-11-16. No public source confirms that it happened, so this is not verified. The article, read again on 2026-12-02, states the same policy and still does not say that it happened. Whether Fable 5.2 is on in a given organization should be checked with its admin.
+- On Enterprise plans, Fable 5.2 stays off until an admin enables it. Help article 15424964, read 2026-11-19, states the policy: "Seven days after launch, it's added to every role that has any Fable model enabled, and any default set to a Fable model moves to Fable 5.2, unless an admin opts out first." By that policy the addition was due on 2026-11-16. No public source confirms that it happened, so this is not verified. The article, read again on 2026-12-02 and 2026-12-09, states the same policy and still does not say that it happened. Whether Fable 5.2 is on in a given organization should be checked with its admin.
 - Where an organization cannot use Fable, the Fable row in the `/model` picker is grayed out with a note. Where a model allowlist or an organization restriction excludes it, the row is missing (Claude Code model configuration documentation).
 
 ### Not confirmed
 
 - How plans weigh models against each other inside the weekly limit. Anthropic says only that Fable models use the limit "faster than other Claude models".
 - How much faster Fable draws the weekly limit than Opus. The charts give Fable's cost in dollars per task. What the same work costs in plan allowance is not published.
-- Both were still unpublished on 2026-11-19, and in the pages read on 2026-12-02. Help article 15424964 still gave no figure that day. Help article 11145838 could not be read.
-- Which payment situation self-serve Enterprise falls in (added 2026-11-19). Anthropic's own pages disagree, so step 2 of the skill does not place it yet. Every quote below is published by Anthropic and was read on 2026-11-19.
-  - For pay per token, situation 2. The plan pricing page, https://claude.com/pricing, says on its Enterprise card "Seat price + usage at API rates" and "US$20/seat/month, billed annually, 20 seat minimum. Usage cost scales with model and task." Its frequently asked questions say "Pricing is $20 per seat per month plus usage billed at API rates". Its comparison table shows usage credits as "n/a" and Fable as "Yes" for both Enterprise columns.
-  - Against. The Claude Code documentation's costs page, https://code.claude.com/docs/en/costs, says "On Teams and Enterprise plans, usage draws from each member's seat allowance. On the Console and on cloud providers, usage is billed per token." It also says the `/usage-credits` command works "In self-serve Enterprise organizations".
-  - Help article 15424964, the source for the plan table above, does not name self-serve Enterprise.
-  - Not rechecked on 2026-12-02. Neither the plan pricing page nor the costs page could be read that day, so the quotes above stand as read on 2026-11-19 and the conflict is still open. Help article 15424964, read on 2026-12-02, still does not name self-serve Enterprise.
-  - Until step 2 places it, give someone on a self-serve Enterprise plan the picks for situation 2 and for situation 3 in one line each. Step 2 already says to do that when it cannot tell.
+- Both were still unpublished in the pages read on 2026-12-09, as they were on 2026-11-19 and 2026-12-02.
+
+Closed on 2026-12-09: which payment situation self-serve Enterprise falls in. It is situation 2, pay per token. The sources are under "Where Fable is included, and where it bills to usage credits" above.
 
 Observed once (Ultra plan, 2026-11-09): the usage page showed "Weekly, all models" and "Weekly, Fable" as two bars that reset together. About 38,000 tokens of Fable work moved neither bar by a whole percent. Read together with the help article, the Fable bar tracks Fable's capped share of the one weekly limit. It is not a second allowance.
 
@@ -135,9 +132,9 @@ Practical advice:
 
 ## 4. Usage credits and fast mode
 
-- Usage credits bill at standard API rates, which are the per-token prices in section 1 (Anthropic help article 12429409, "Manage usage credits for paid Claude plans", https://support.claude.com/en/articles/12429409, read on 2026-11-09, 2026-11-12 and 2026-11-19).
+- Usage credits bill at standard API rates, which are the per-token prices in section 1 (Anthropic help article 12429409, "Manage usage credits for paid Claude plans", https://support.claude.com/en/articles/12429409, read on 2026-11-09, 2026-11-12, 2026-11-19 and 2026-12-09).
 - With usage credits switched on, work continues past a plan limit and is billed that way. Switch them off unless that is wanted.
-- Usage credits bought on or after 2026-12-07 generally expire 12 months after the purchase date, and unused credits are then removed from the balance. Credits bought before that date do not expire. Expiry dates differ in some jurisdictions and are shown on the Usage page in Settings (help article 12429409, read 2026-11-12).
+- Usage credits bought on or after 2026-12-07 generally expire 12 months after the purchase date, and unused credits are then removed from the balance. Credits bought before that date do not expire. That date has passed, so credits bought now generally carry an expiry date. Expiry dates differ in some jurisdictions and are shown on the Usage page in Settings (help article 12429409, read 2026-11-12 and again 2026-12-09).
 - Where Fable bills to usage credits (section 3), the `/model` picker in Claude Code shows "Requires usage credits" on the Fable row. In an interactive session Claude Code can also show a consent prompt (Claude Code model configuration documentation).
 - A user who sees either is on the Opus profile unless they choose to pay. Someone who chooses to pay for Fable with usage credits pays per token for that work, so situation 2 and the Fable profile apply to it.
 - Through `claude -p`, which runs one prompt without an interactive session, Claude Code never asks. It bills Fable to usage credits where the plan needs them. In an application built on the Agent SDK, Anthropic's kit for building agents in code, whether the consent prompt appears is up to that application. If it does not show the prompt, the same applies (same documentation).
@@ -152,7 +149,7 @@ Claude Code resends the whole conversation on every request. The cache lets the 
 Breaks the cache:
 
 - **Switching models.** Each model has its own cache. This is why a long session should not change model midway.
-- **An automatic fallback from Fable.** A request that a Fable model's safety checks flag, most often on cybersecurity or biology, is run again on an older Opus model: Opus 5 for biology and Opus 4.8 for cybersecurity. That is a model switch, and the session stays on that model until the user runs `/model` (Claude Code model configuration and prompt caching documentation, read twice on 2026-11-09).
+- **An automatic fallback after a safety flag.** It is not limited to Fable. A request that the safety checks flag on a Fable model, Opus 5.5 or Sonnet 5.5, most often on cybersecurity or biology, can be run again on an older model. From a Fable model or Opus 5.5 that is Opus 5 for biology and Opus 4.8 for cybersecurity. From Sonnet 5.5 it is Sonnet 5 for cybersecurity, and a request flagged for biology ends with a refusal. The session then stays on the fallback model until the user runs `/model`. That is a model switch (Claude Code model configuration documentation, read 2026-12-09 and checked a second time that day. That a fallback breaks the cache is from the prompt caching documentation, read twice on 2026-11-09). Versions of this file before 2.1.3 described this only for Fable models. The detail is in `claude-code-setup.md`, section 9.
 - A skill or command whose front matter names a `model` different from the session's. It switches models for that turn.
   - From Claude Code 2.1.330 the switch reaches less far. The Claude Code changelog, published by Anthropic and read 2026-12-02, says that version "Changed skills that Claude runs with a `model` setting, other than `context: fork` skills, to leave subagents, forks, compaction and `/recap` on the session's model". So when Claude runs such a skill, other than a `context: fork` skill, those four no longer move to the skill's model. Whether this covers a skill the user starts by typing its name is not stated.
   - The entry does not say that the turn itself stops switching, so the line above stands for the turn. The entry names skills and does not mention commands.
@@ -164,7 +161,7 @@ Breaks the cache:
 
 Keeps the cache:
 
-- **Changing effort** on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, when signed in with a Claude subscription or a Claude Platform key (Claude Code prompt caching documentation, https://code.claude.com/docs/en/prompt-caching, read twice on 2026-11-09 and checked again on 2026-11-12). This covers Fable 5.2. That was last confirmed from the documentation on 2026-11-12. On 2026-11-19 the page as fetched did not show Fable 5.2, so it could not be reconfirmed (see the 2026-11-19 note at the top of `claude-code-setup.md`). On 2026-12-02 the page could not be read, so it was not rechecked. Changing effort still breaks the cache on other models, on Amazon Bedrock and Google Cloud, through a Claude apps gateway (the documentation's term), under a configuration for HIPAA, the United States health privacy law, and when `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` is set. Microsoft Foundry is not in that list, so check before relying on either behavior there.
+- **Changing effort** on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, when signed in with a Claude subscription or a Claude Platform key (Claude Code prompt caching documentation, https://code.claude.com/docs/en/prompt-caching, read twice on 2026-11-09 and checked again on 2026-11-12). This covers Fable 5.2. On 2026-12-09 the page said changing effort keeps the cache "on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5". The conditions in the rest of this line were not rechecked that day and stand as read in November. Changing effort still breaks the cache on other models, on Amazon Bedrock and Google Cloud, through a Claude apps gateway (the documentation's term), under a configuration for HIPAA, the United States health privacy law, and when `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` is set. Microsoft Foundry is not in that list, so check before relying on either behavior there.
 - Turning the advisor on or off.
 - Starting a subagent. It has its own separate cache.
 - Loading a skill, entering plan mode, editing files.
@@ -193,6 +190,7 @@ From Anthropic's documentation:
 
 - Agent teams use about seven times the tokens of a single session when teammates run in plan mode.
 - A session open for hours uses more than its activity suggests, because the whole conversation is reread on every request. Clear between unrelated tasks.
+- Auto mode's checks (Claude Code documentation, https://code.claude.com/docs/en/auto-mode-classifier-billing, read 2026-12-09). In auto mode, one of Claude Code's permission modes, a classifier checks actions such as shell commands before they run. Where the server does those checks, the page says they are part of the session's own model requests, "at no charge". Where the server's checks do not reach the session, most often because a gateway or proxy sits between Claude Code and Anthropic's API, Claude Code makes its own classifier requests, and those count toward token usage. Claude Code shows a notice when that happens. The page says the notice never appears on a Pro, Max, Ultra or Team plan. This moves no pick.
 
 ## 7. How a user can measure their own usage
 

@@ -12,7 +12,121 @@ Version numbers:
 
 The guidance is reviewed in full every week. In a week where nothing needed to change, only the review date and the version move. Those weeks are listed on the one line below, with the version published that week, and get no entry of their own.
 
-Since 2.1.2: none yet.
+Since 2.1.3: none yet.
+
+## [2.1.3] - 2026-12-09
+
+No pick changes. This release corrects four statements about Claude Code that were wrong or incomplete, places self-serve Enterprise in a payment case, and closes the conflict between sources recorded in 2.1.1. The pages that could not be read last week could be read this week. The wording about the launch offer on Pro and standard Team seats, which ended on 2026-11-16, is removed.
+
+### Should you change what you use?
+
+- **No pick changes.** Every pick in the table is the same as in 2.1.2. So are the three payment situations and the eight agent templates.
+- **On a self-serve Enterprise plan.** You are in case 2, pay per token. Before, the plugin gave the picks for cases 2 and 3 side by side, because two of Anthropic's pages seemed to disagree. Where an admin has not turned Fable on, case 3 still applies.
+- **If your work touches security or biology material.** A request that the safety checks flag can move your session to an older model, and not only from Fable. From Opus 5.5 it moves to Opus 5 or Opus 4.8, and from Sonnet 5.5 to Sonnet 5. The session stays there until you run `/model`, and an agent can be moved the same way. Earlier versions said this happens only on Fable models. After a flagged request, check which model you are on with `/model`.
+- **If you use the advisor through a cloud provider.** It is available on Claude Platform on AWS (Amazon Web Services) and on Claude Models on Google Cloud (Anthropic managed), from Claude Code 2.1.300. It is not available on Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry. Earlier versions said it works only when signed in to Anthropic directly.
+- **If you run many agents at once.** By default at least 20 can run at once in a session. Earlier versions said at most 20.
+- **If your main session runs Fable through a cloud provider.** The built-in `Explore` agent stays on Fable on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS, and through a Claude apps gateway. With a Claude subscription, a Console account or an LLM gateway it runs on Opus. LLM stands for large language model, and LLM gateway is the documentation's term. Earlier versions gave only the subscription case. The plugin's `Explore` agent file replaces the built-in one in every case.
+- **If your organization manages your Claude Code settings.** From Claude Code 2.1.340 an admin can lock the effort level with `lockedEffortLevel`. The changelog does not say whether that overrides the `effort:` line in an agent file. Check what an agent ran at from its transcript.
+- **If you use Claude Code through Amazon Bedrock, Google Cloud or Microsoft Foundry.** Keep using full model IDs. By the documentation's table, `opus` means Opus 5.5 on every provider, and `haiku` means Haiku 4.5 on every provider other than the Anthropic API.
+
+### Corrected
+
+Four statements in `claude-code-setup.md` were wrong or incomplete. Each correction is from the Claude Code documentation, published by Anthropic, read on 2026-12-09 and checked a second time that day. These pages could not be read on 2026-12-02. It is not known whether the pages changed or the earlier readings missed these points, so this entry does not say when anything changed at Anthropic.
+
+- **Fallback after a safety flag is not limited to Fable**, in section 9 and in `plans-and-costs.md`, section 5. The model configuration page, https://code.claude.com/docs/en/model-config, says: "Fable models, Opus 5.5, Sonnet 5.5, and Opus 5 run with safety classifiers, which most often flag cybersecurity and biology content."
+  - On a Fable model or Opus 5.5, a request flagged for biology is run again on Opus 5, and one flagged for cybersecurity on Opus 4.8.
+  - On Sonnet 5.5, a request flagged for cybersecurity is run again on Sonnet 5. One flagged for biology ends with a refusal.
+  - "After a fallback, the session continues on the fallback model. To return to your original model, run `/model`." The session keeps the effort level the flagged request ran at.
+  - "The fallback model is checked against `availableModels`. When it is blocked, no fallback occurs."
+  - The same page, read on 2026-12-09, adds that in a subagent Claude Code does not stop to ask. By default the flagged request is run again on the fallback model. So an agent whose file names Opus 5.5 can finish on an older model.
+  - The plugin records no prices or scores for Opus 5, Opus 4.8 or Sonnet 5.
+- **Where the advisor works**, in section 10. The advisor page, https://code.claude.com/docs/en/advisor, says: "The advisor tool is experimental and requires the Anthropic API, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed)." On the last two "it requires Claude Code v2.1.300 or later." "It isn't available on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry." The file said it works only when signed in to Anthropic directly.
+- **How many subagents can run at once**, in section 4. The subagents page, https://code.claude.com/docs/en/sub-agents, says: "By default, at least 20 subagents can run at once in a session." The file said "at most 20". The limit is set with `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`, which needs Claude Code 2.1.217 or later.
+- **The built-in `Explore` agent under a Fable main session**, in section 6. The same page says that with a Claude subscription, an Anthropic Console account or an LLM gateway reached through `ANTHROPIC_BASE_URL`, `Explore` runs on the Opus model that the `opus` short name resolves to. On Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, Claude Platform on AWS or a Claude apps gateway, it stays on Fable. The file gave only the subscription case.
+
+### Closed
+
+- **Self-serve Enterprise is in case 2, pay per token.** It was listed as not confirmed from 2.1.1.
+  - Anthropic help article 11845131, "Use Claude Code with your Team or Enterprise plan", https://support.claude.com/en/articles/11845131, read on 2026-12-09, says: "If your organization is on a usage-based Enterprise plan (including self-serve Enterprise)". It says those plans have "no per-seat usage limits" and that "usage is based on consumption and billed at API rates".
+  - Anthropic's plan pricing page, read again on 2026-12-09, lists Enterprise at $20 per seat per month, billed annually, with a 20-seat minimum, plus usage at API rates.
+  - Step 2 of the skill and the matching line of the readme now name self-serve Enterprise under pay per token. `plans-and-costs.md`, section 3, has the sources.
+  - This places one plan inside an existing case. The three payment situations are unchanged.
+- **The conflict between sources recorded in 2.1.1 is resolved.** On 2026-12-09 the model configuration, subagents, advisor and prompt caching pages could be read, and the model configuration page covers Fable 5.2 again.
+  - It says "Fable 5.2 requires Claude Code v2.1.321 or later" and "Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to `medium`".
+  - The advisor page's table lists Fable 5.2 as the only accepted advisor for a Fable 5.2 main model.
+  - The prompt caching page says changing effort keeps the cache "on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5".
+  - So the three Fable 5.2 statements that 2.1.1 and 2.1.2 marked as last confirmed on 2026-11-12 are confirmed again. No fact was changed because of the conflict. Why the pages did not show Fable 5.2 on 2026-11-19 is not known.
+
+### Changed: Claude Code setup
+
+From the Claude Code documentation and the Claude Code changelog on GitHub, https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md, both published by Anthropic and read on 2026-12-09. The newest version listed was 2.1.341. The versions added since the last review are 2.1.336, 2.1.337, 2.1.339, 2.1.340 and 2.1.341. There is no 2.1.338. Each quote below is the changelog's entry. The detail is in `claude-code-setup.md`.
+
+- **How a subagent's effort is decided**, in section 4. The subagents page confirms the order the file gave: the `CLAUDE_CODE_EFFORT_LEVEL` variable, then an effort passed on the call, then the agent file's `effort:` line. For a subagent with neither of the last two, the page gives an order of its own.
+  - First `CLAUDE_CODE_EFFORT_LEVEL`. Then the effort of the subagent that started it, or a level set only for the current turn, such as by a skill. Then the `CLAUDE_CODE_SUBAGENT_EFFORT` variable. With none of these, an agent on the session's model takes the session's level, and an agent on another model does not.
+  - This partly answers a gap from 2.1.0. `CLAUDE_CODE_SUBAGENT_EFFORT` does not come last, as the file had guessed. Its order against a model's saved effort level is still not stated by any single source.
+  - The advice is unchanged. Set `effort:` in every agent file.
+- **A new setting that can override agent effort**, in section 5. 2.1.340 "Added `lockedEffortLevel` to managed settings, so admins can lock the effort level for their organization". The entry does not say whether an agent file's `effort:` still applies. The model configuration and subagents pages, read on 2026-12-09, do not mention the setting.
+- **Fallback chains**, in sections 5 and 9. The model configuration page describes a second kind of fallback, for when a model is overloaded or unavailable. A chain of up to three models is set with the `--fallback-model` flag or the `fallbackModel` setting. In the main conversation "The switch lasts for the current turn only". A subagent whose request fails over continues on the model that accepted it.
+- **Agent teams**, in sections 5 and 8. 2.1.337 "Fixed an in-process teammate's spinner showing the lead's effort, and its compaction between turns running at the lead's effort, when the teammate has its own level". The advised minimum where agent files pin models stays 2.1.330. An agent team whose teammates have their own effort level needs 2.1.337.
+- **Subagent launches**, in section 4. 2.1.339 "Improved subagent launches: Claude is now less likely to pick a costlier model than your session's without being asked". The entry does not mention agent files. Not tested.
+- **The advisor**, in section 10. 2.1.337 "Fixed conversations failing on every message when the API rejected the advisor's model; the request now retries without the advisor". So a session can run without the advisor it was set up with.
+- **The `/model` picker**, in section 9. 2.1.336 "Changed `/model` to leave out retired models, except the one in use". 2.1.341 "Fixed the agents view forgetting your `/model`, `/effort` and `/fast` choices for new sessions after an update".
+- **The default model**, in sections 9 and 11. The model configuration page lists Opus 5.5 as the default on Pro, Max, Ultra, Team and Enterprise plans and on the Anthropic API, and Sonnet 5.5 on Microsoft Foundry. The file had left out Ultra and the Anthropic API.
+- **The `fable` short name**, in section 9. The model configuration page says "the `fable` alias resolves to Fable 5 in Claude apps gateway sessions and to Fable 5.2 everywhere else". An alias is a short name. The file had the exception without saying what `fable` resolves to there.
+- **Short names on cloud providers**, in section 11, which now carries the documentation's table.
+  - The documentation uses two provider names that are new to the file: Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+  - `opus` resolves to Opus 5.5 on every provider in the table. The page's version history dates that to 2.1.280 on Claude Platform on AWS, Amazon Bedrock and Google Cloud's Agent Platform. This answers a gap from 2.1.2.
+  - `haiku` resolves to Haiku 4.5 on every provider other than the Anthropic API. 2.1.339 "Added Haiku 5.5 to `/model` on Bedrock, Vertex and Foundry". The entry does not say that the short name moved, and the table, read two days after that version was published, still shows Haiku 4.5.
+
+### Removed: wording about the ended launch offer
+
+The launch offer on Pro plans and standard Team seats ended on 2026-11-16, and 2.1.1 turned its section into a historical note. That note is now removed, along with the line on the one Fable limit reset those plans received, which expired the same day. The Fable limit resets for Max, Ultra and premium seats are unchanged and still expire on 2027-03-08. Anthropic help article 17506494, read again on 2026-12-09, was consistent with this. As read that day, it also says self-serve and usage-based Enterprise plans are not eligible for resets, which `plans-and-costs.md` now records.
+
+### Added: evidence from outside Anthropic
+
+Not published by Anthropic. Labeled in `evidence.md` as third party. It moves no pick.
+
+- **The Terminal-Bench leaderboard**, https://www.tbench.ai/leaderboard, read on 2026-12-09, in `evidence.md`, section 3, kept apart from Anthropic's chart.
+  - It is for version 4.1 of the benchmark. Anthropic's chart in that section is for version 4.0, so the scores cannot be compared.
+  - Each of the four covered models has one entry, run in Claude Code at max effort: Opus 5.5 at 65.8% (margin shown, plus or minus 3.1), Fable 5.2 at 65.8% (2.8), Sonnet 5.5 at 63.9% (3.0) and Haiku 5.5 at 40.0% (3.6).
+  - On Anthropic's version 4.0 chart Sonnet 5.5 at max had the top score. Here it is 1.9 points below Opus 5.5 and Fable 5.2, inside the margins shown. The dropped choices table notes this beside its one exception for max effort.
+
+### Updated facts
+
+- Usage credits. The rule that credits bought on or after 2026-12-07 generally expire after 12 months is now in force. Help article 12429409 was read again on 2026-12-09.
+- Auto mode. The Claude Code documentation, https://code.claude.com/docs/en/auto-mode-classifier-billing, read on 2026-12-09, says that where the server's checks for auto mode do not reach a session, most often behind a gateway or proxy, Claude Code makes classifier requests of its own and those count toward token usage. `plans-and-costs.md`, section 6, records it. It moves no pick.
+- The output cap. Anthropic's cost guide, read on 2026-12-09, has a row for each model with `max_tokens` at 128,000. Fable 5.2 had no attempts cut off and solved 78.2 percent, at $24.52 per solved task. Opus 5.5 had no attempts cut off and solved 68.9 percent, at $5.94 per solved task. Each row is one run. `evidence.md`, section 11, records them beside the 64,000 figures.
+- Model retirement. Anthropic's model deprecations page, read on 2026-12-09, lists all four covered models as active. It gives these dates before which each will not be retired: Opus 5.5 2027-09-22, Sonnet 5.5 2027-09-28, Haiku 5.5 2027-10-07 and Fable 5.2 2027-11-09.
+- Source dates. The pricing page, the plan pricing page, the cost guide, the Claude Platform release notes, Anthropic's news page, Cognition's FrontierCode board, help articles 11145838, 12429409, 15424964 and 17506494, and the Claude Code documentation pages on model configuration, subagents, the advisor, prompt caching and costs were read on 2026-12-09.
+- The review date is 2026-12-09 in the skill, the readme and every reference file.
+
+### Not changed
+
+- Every pick, the payment situations, the eight agent templates, the model IDs and the rules that decide close calls.
+- The way the picker decides. The three questions in `MAINTAINING.md` were asked. The payment situations still divide people correctly, no payment situation is uncovered, and no new factor was found.
+- Prices. Anthropic's pricing page was read again on 2026-12-09 and every figure matched.
+- The lineup. Anthropic's news page showed no Claude model newer than the 2026-11-09 release.
+- Plan rules. Help articles 11145838, 12429409, 15424964 and 17506494 and the plan pricing page, read on 2026-12-09, were consistent with `plans-and-costs.md`.
+- The evidence behind the picks. The cost guide's guidance and every figure that was compared were unchanged on 2026-12-09. Cognition's FrontierCode board showed the same figures as on 2026-12-02.
+- The advised Claude Code version where agent files pin models is still 2.1.330, and the minimum for Fable 5.2 is still 2.1.321.
+- The open questions in `evidence.md`, section 12. They were rechecked and none had closed.
+- No issues were open on the repository.
+
+### Known gaps
+
+- Whether the documentation changed or earlier readings missed the four corrected points is not known.
+- The order between `CLAUDE_CODE_SUBAGENT_EFFORT` and a model's saved effort level rests on two sources read together. The documentation's order does not cover forks, forked skills or teammates.
+- `lockedEffortLevel` rests on one changelog line. Whether it overrides an agent file's `effort:` is not stated.
+- Whether the `haiku` short name on cloud providers moved with 2.1.339 is not stated.
+- What a switch under a fallback chain does to the prompt cache was not read.
+- The documentation's costs page says the `/usage-credits` command is available in self-serve Enterprise organizations. The plugin has no explanation for that on a plan with no per-seat limits. It does not change the placement.
+- Facts from the four documentation pages that were not rechecked on 2026-12-09 keep their November dates in the files.
+- The Terminal-Bench leaderboard is for a different version from Anthropic's chart. It shows a cost for each entry, and those costs are not recorded in the plugin. They are a third party's totals and cannot be compared with Anthropic's cost per task.
+- Artificial Analysis's own page again returned no numbers, so its figures in `evidence.md` are still second-hand.
+- FrontierCode 2.0 was rescored after the system card, and no rescored figures by effort are available in text.
+- How much faster Fable uses the shared weekly limit than Opus, and how plans weigh the other models against each other, were still unpublished in the pages read on 2026-12-09.
+- Whether Fable 5.2 was added automatically on Enterprise plans on 2026-11-16 is still not verified.
+- Several behaviors above rest on one changelog line each and were not tested.
 
 ## [2.1.2] - 2026-12-02
 
