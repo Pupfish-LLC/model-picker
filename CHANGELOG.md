@@ -12,7 +12,62 @@ Version numbers:
 
 The guidance is reviewed in full every week. In a week where nothing needed to change, only the review date and the version move. Those weeks are listed on the one line below, with the version published that week, and get no entry of their own.
 
-Since 2.1.3: none yet.
+Since 2.1.4: none yet.
+
+## [2.1.4] - 2026-12-15
+
+No pick changes, and most people have nothing to change. This is a small correction release. It corrects two statements about Claude Code, adds one plan rule for Team plans, and records Claude Code versions 2.1.345 to 2.1.347.
+
+### Should you change what you use?
+
+- **No pick changes.** Every pick, the three payment situations, the eight agent templates and the prices are the same as in 2.1.3. One rule gains a short exception for cloud providers and gateways, described next.
+- **If you use Claude Code through Amazon Bedrock, Google Cloud or a Claude apps gateway.** Earlier versions said that changing effort in the middle of a session breaks the prompt cache there, so the next request rereads the whole conversation at full price. That holds before Claude Code 2.1.347. From 2.1.347 Anthropic's changelog says the cache is kept "with newer models", and Anthropic's documentation still says it is broken. Until the two agree, set the effort at the start of a session there, on any version. If you change it on 2.1.347 or later, check the cache figures in `/usage` instead of assuming.
+- **If your work touches code-breaking material.** From Claude Code 2.1.345 a message that the safety checks flag as cryptanalysis, the breaking of codes and ciphers, switches Fable 5.2 to Fable 5.1 and Opus 5.5 to Opus 5. Each of those costs more per token than the model it replaces. Earlier versions listed only the flags for security and biology. After a flagged message, check which model you are on with `/model`. In VS Code, use Claude Code 2.1.347 or later for that check, because earlier versions could name the wrong model.
+- **If you are on a Team plan.** The monthly API credits that come with the plan cannot be used in Claude Code or the Claude apps. Earlier versions said this for Max and Ultra only.
+
+### Corrected
+
+Each source is published by Anthropic and was read on 2026-12-15. The Claude Code changelog is at https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md. The two documentation pages were fetched in full as raw text and compared with the plugin in part.
+
+- **Changing effort and the prompt cache on cloud providers**, in `plans-and-costs.md`, section 5, and `claude-code-setup.md`, section 11.
+  - The changelog, for 2.1.347: "Improved `/effort` and `ultrathink` on Bedrock, Google Cloud and the Claude apps gateway: with newer models, changing effort keeps the prompt cache, and `ultrathink` runs its turn at xhigh".
+  - The prompt caching page, https://code.claude.com/docs/en/prompt-caching, still says that on Amazon Bedrock, Google Cloud's Agent Platform or a Claude apps gateway "it works as on most models". That means the cache is broken. Version 2.1.347 was published on 2026-12-14, one day before the page was read (publish date from the registry of npm, the Node package manager).
+  - The same reading confirmed the other conditions on that line, which 2.1.3 had marked as not rechecked.
+  - Rule 8 in the skill said that changing effort is cheap on the current models. It now adds that it can break the prompt cache on some cloud providers and gateways.
+- **A third safety fallback**, in `claude-code-setup.md`, section 9, and `plans-and-costs.md`, section 5.
+  - The changelog, for 2.1.345: "Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5".
+  - The model configuration page, https://code.claude.com/docs/en/model-config, still describes the fallback for cybersecurity and biology only.
+  - Fable 5.1 is $10 input and $50 output per million tokens, against $8 and $40 for Fable 5.2. Opus 5 is $5 and $25, against $4 and $20 for Opus 5.5 (Anthropic's pricing page). `plans-and-costs.md`, section 1, now gives the list prices of the older models a fallback can switch to. They are not picks.
+- **Monthly API credits on Team plans**, in `plans-and-costs.md`, section 4. Help article 11845131, https://support.claude.com/en/articles/11845131: "Monthly API credits included with Team plans can't be used in Claude Code or the Claude apps, including for extra usage."
+
+### Added and updated
+
+- **The `ultrathink` keyword**, in `claude-code-setup.md`, section 9. It is not new, and the plugin had not recorded it. Typed in a prompt, the word runs that one turn at xhigh without changing the session's effort setting, in the terminal from Claude Code 2.1.311 (the model configuration page and the changelog, both read on 2026-12-15). It is for the person typing. It does not replace the `effort:` line in an agent file.
+- **The Auto model router for Claude Enterprise**, in `plans-and-costs.md`, section 3. An opt-in beta that Anthropic announced on 2026-12-14, https://claude.com/resources/articles/auto-model-router, read on 2026-12-15. In the Claude apps it picks Haiku 5.5, Sonnet 5.5 or Opus 5.5, and an effort level, from the first message of each new chat. The article does not mention Claude Code. It changes no pick and is not a payment situation.
+- **Claude Code 2.1.345 to 2.1.347**, in `claude-code-setup.md`. The newest version in the changelog on 2026-12-15 was 2.1.347. There is no 2.1.342, 2.1.343 or 2.1.344. Besides the entries above:
+  - 2.1.345 adds a notice for subscribers that fast mode draws from usage credits, fixes `/model` showing and running the wrong default model for some Enterprise members, and lets Claude decide whether to use the `Explore` and `Plan` agents in plan mode. It also fixes `npm install` on Node.js 18 and 20 installing 2.1.197, a version older than every covered model's minimum. If you installed that way, check `claude --version`.
+  - 2.1.346 fixes an organization's effort cap of low or medium not applying in some cases.
+  - 2.1.347 fixes subagents that could not write Markdown files whose names start with report, summary, findings or analysis, and fixes `/cost` and the status line reporting a cache miss that did not happen after the advisor ran.
+  - Narrower fixes for sessions behind a gateway are in section 11. Smaller entries on `context: fork` skills, hooks that receive the model, and optional features turned off after errors are in sections 5, 8 and 11.
+- **Dates.** The review date is 2026-12-15 in the skill, the readme and every reference file. A source's read date moved only where the source was read again that day.
+
+### Not changed
+
+- Every pick, the payment situations, the eight agent templates, the model IDs and the rules that decide close calls, apart from the added exception in rule 8. Nothing found changes the way the picker decides.
+- Prices, the lineup and the plan rules. Read again on 2026-12-15: Anthropic's pricing page, where every figure matched, its news page, which showed no Claude model newer than the 2026-11-09 release, its plan pricing page, and help articles 11145838, 11845131, 12429409, 15424964 and 17506494, which were consistent with `plans-and-costs.md`.
+- The evidence behind the picks. The cost guide was read in part, and what was compared was unchanged. The rows for the Claude models on Cognition's FrontierCode board were unchanged.
+- The advised Claude Code version where agent files pin models is still 2.1.330, and the minimum for Fable 5.2 is still 2.1.321.
+- The open questions in `evidence.md`, section 12. None had closed. No issues were open on the repository.
+
+### Known gaps
+
+- Whether changing effort keeps the cache on Amazon Bedrock, Google Cloud and a Claude apps gateway from 2.1.347 rests on one changelog line that the documentation contradicts. "Newer models" is not defined. Neither the changelog entry nor the page's passage on effort names Microsoft Foundry. Not tested.
+- The cryptanalysis fallback rests on one changelog line. It does not name Sonnet 5.5. It is not stated whether the session stays on the fallback model, whether the effort level carries over, or whether a subagent is switched the same way.
+- Neither source says what `ultrathink` does in an agent file or in the prompt that starts an agent.
+- The 2.1.346 entry does not say which effort cap it means, the one an Enterprise admin sets for a role or the `maxEffortLevel` setting.
+- The Terminal-Bench leaderboard could not be read on 2026-12-15, because its tables came back empty. Artificial Analysis's page again returned no numbers. The three third-party leads in `evidence.md`, section 12, were not read again.
+- The model configuration and prompt caching pages were fetched in full and compared with the plugin in part. The subagents and advisor pages and the cost guide were read in part. Facts that were not reread keep their earlier dates in the files.
+- The gaps listed under 2.1.3 that this entry does not mention are unchanged. Several behaviors above rest on one changelog line each and were not tested.
 
 ## [2.1.3] - 2026-12-09
 
