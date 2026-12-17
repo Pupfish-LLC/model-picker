@@ -12,7 +12,61 @@ Version numbers:
 
 The guidance is reviewed in full every week. In a week where nothing needed to change, only the review date and the version move. Those weeks are listed on the one line below, with the version published that week, and get no entry of their own.
 
-Since 2.1.4: none yet.
+Since 2.1.5: none yet.
+
+## [2.1.5] - 2026-12-17
+
+No pick changes, and most people have nothing to change. This is a correction release. It corrects four statements in the reference files that were wrong or incomplete, and two smaller ones. It also records Claude Code versions 2.1.348 to 2.1.352.
+
+### Should you change what you use?
+
+- **No pick changes.** Every pick, the three payment situations, the eight agent templates, the prices and the model IDs are the same as in 2.1.4.
+- **If your organization has zero data retention.** Earlier versions of the skill and the readme said Fable is not offered there. Anthropic gives three routes to Fable 5.2 for such an organization: Enterprise Frontier Safeguards, which is a newer arrangement in beta, a time-limited exemption under the older arrangement, and 30-day retention for one workspace. All three are for usage billed per token, so if Fable is available to you by any of them, case 2 applies. A premium seat that can use Fable stays in case 1. Where Fable is not available, case 3 applies. Anthropic's pages do not say whether Claude Code can be used under Enterprise Frontier Safeguards.
+- **If you use fast mode.** Earlier versions said turning it on breaks the prompt cache once per conversation. Every switch on or off can break it, including the ones Claude Code makes on its own after a rate limit. Turn it on at the start of a session or leave it off.
+- **If your work touches security, biology, code-breaking or the building of large language models.** A flagged request can move your session to an older model. A narrow set of work on building large language models is one more kind that does. Some refused requests are still billed. After a flagged request, check which model you are on with `/model`.
+- **If Claude Code says "You've hit your Opus limit" or "You've hit your Sonnet limit".** Switch to a model outside that family with `/model`. The next request rereads the whole conversation with no cache discount. After the session limit or weekly limit message, switching models does not help.
+- **If you run many agents at once.** Nothing to change. From Claude Code 2.1.349 the default limit is 64, or 32 on a machine with 4 GB of memory or less. Before that it was 20.
+- **If your agent files are in your home folder.** Use Claude Code 2.1.348 or later. Before that, they could drop out of a running session when reloading them took longer than 3 seconds.
+- **If you use Claude Code behind a gateway or proxy, or through a cloud provider.** Avoid 2.1.347 and 2.1.348. The first could fail on newer models where a gateway or proxy rejects a new request header, and the second could fail in one case on Amazon Bedrock and Google Cloud. 2.1.349 fixes both, and versions before 2.1.347 have neither. From 2.1.352 a session can run on an older model where the gateway refuses the newest one, so check the transcript.
+
+### Corrected
+
+Each source is published by Anthropic and was read on 2026-12-17. The quotes and the detail are in the files named.
+
+- **Safety fallbacks**, in `claude-code-setup.md`, section 9, and `plans-and-costs.md`, section 5. The setup file called the Claude Code changelog the only source for the cryptanalysis switch. Two help articles describe it, numbers 15363606 and 16049681 under https://support.claude.com/en/articles/. Those two and 17161993 add two kinds of flag that the plugin lacked.
+  - Frontier LLM development, a narrow set of work on building large language models, or LLMs. Fable models and Opus 5.5 fall back to Opus 5, and Sonnet 5.5 to Sonnet 5.
+  - Distillation, an attempt to extract the model's internal reasoning. It is blocked with no fallback.
+  - Billing, new to the plugin. A request refused before any output is billed for biology, distillation and frontier LLM development, and not for other categories. The fallback response is charged at the fallback model's rates, with a credit for its cache miss.
+- **Fast mode and the prompt cache**, in `plans-and-costs.md`, section 5. The file said "once per conversation". The prompt caching page, https://code.claude.com/docs/en/prompt-caching, says fast and standard speed keep separate caches, so each switch reads without the cache whatever the other speed has not cached.
+- **Zero data retention**, in `plans-and-costs.md`, section 3, with a few words in step 2 of the skill and in the readme. Anthropic's data retention page, https://platform.claude.com/docs/en/manage-claude/api-and-data-retention, gives the three routes above. Enterprise Frontier Safeguards launched in beta on 2026-11-23 (Claude Platform release notes, https://platform.claude.com/docs/en/release-notes/overview). Anthropic does not charge for it and API prices do not change. These three routes sit inside case 2. The three payment situations are unchanged.
+- **Subagents running at once**, in `claude-code-setup.md`, section 4. The file said 20 or more with no exact figure. The figures above are from the Claude Code changelog for 2.1.349, https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md. The subagents page still says "at least 20".
+- **Two smaller corrections**, in `plans-and-costs.md`. On a subscription, a small set of helper requests that Anthropic controls gets a one-hour cache (section 5). Standard seats on legacy seat-based Enterprise plans get no Fable limit resets (section 3, help article 17506494).
+
+### Added and updated
+
+- **An open point on Opus and Sonnet limits**, in `plans-and-costs.md`, section 3. The Claude Code errors page, https://code.claude.com/docs/en/errors, lists the two messages and says those limits "each apply only to requests to that model family". The costs page, https://code.claude.com/docs/en/costs, names them too. Help articles 11647753 and 11049741 name no such limit and say weekly limits apply across all models. Both are stated and the point is open. Rule 10 in the skill is unchanged.
+- **Claude Code 2.1.348 to 2.1.352**, in `claude-code-setup.md`, for entries that bear on choosing or checking a model.
+  - 2.1.348 fixes the failure behind a gateway or proxy described above, and agent files in the home folder dropping out of a running session.
+  - 2.1.349 raises the subagent limit, adds `CLAUDE_CODE_WEB_SEARCH_MODEL` to choose the model that runs web searches, and makes some sessions on a self-hosted runner ignore a project agent named like a built-in one, such as `Explore`.
+  - 2.1.352 makes `claude --agent`, and the default, `opus` and `sonnet` models behind a gateway, step down to an older model where the newest is not available. It also changes the default models of Claude apps gateway sessions and adds fast mode on Claude Models on Google Cloud (Anthropic managed).
+- **Two leads**, in `evidence.md`, section 12. Neither moves a pick.
+  - Third party. Artificial Analysis's Coding Agent Index v2.1, https://artificialanalysis.ai/agents/coding-agents, was read at its source for the first time. Its Fable 5.2 figures match the second-hand reports recorded in 2.1.2. It has no Opus 5.5 entry at low, high or xhigh, so it does not settle the building default.
+  - Published by Anthropic, measured by three of its customers. An article dated 2026-12-17, https://claude.com/resources/articles/how-teams-evaluate-new-models, reports a trading firm's exam on which Opus 5.5 scored 75.7% at medium and 75.9% at high, with no costs. The results lean toward lower effort than the plugin uses. The sentence in the skill and the readme on "the five benchmarks" now says they are the five with a score and a cost for both levels.
+- **Dates.** The review date is 2026-12-17 throughout. Read dates moved only for sources read again that day.
+
+### Not changed
+
+- Every pick, the payment situations, the eight agent templates, the model IDs and the rules that decide close calls. Nothing found changes the way the picker decides.
+- Prices, the lineup and the plan rules. Read again on 2026-12-17: Anthropic's pricing page, where every figure matched, its news page, which showed no Claude model newer than the 2026-11-09 release, its plan pricing page, and help articles 11145838, 11845131, 12429409, 15424964 and 17506494.
+- The evidence behind the picks, the advised Claude Code version of 2.1.330 and the 2.1.321 minimum for Fable 5.2.
+- The open questions in `evidence.md`, section 12. None had closed. No issues were open on the repository.
+
+### Known gaps
+
+- Not stated by Anthropic: whether Claude Code can be used under Enterprise Frontier Safeguards, which plans have an Opus or a Sonnet limit, how the credit for a fallback request is given on a subscription, and, for flags other than cybersecurity and biology, whether the effort level carries over or what happens in a subagent.
+- The Claude Code costs page, read on 2026-12-17, still calls the session and weekly limits a seat-based window shared across all models. It no longer gives their sizing by seat tier, which stands as last read on 2026-12-15.
+- Still open: effort and the prompt cache on Amazon Bedrock, Google Cloud and a Claude apps gateway, and whether `ultrathink` reaches agents.
+- Not read again on 2026-12-17: the advisor page, the bestagent.dev article, and parts of the documentation pages not named in the files. Gaps listed under 2.1.4 and 2.1.3 and not mentioned here are unchanged.
 
 ## [2.1.4] - 2026-12-15
 
