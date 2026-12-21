@@ -193,6 +193,6 @@ Released under the [Apache License, Version 2.0](LICENSE). You are free to use i
 
 ## Author
 
-Built by [Pupfish Analytics](https://pupfish.io). Part of the [Pupfish Claude Marketplace](https://github.com/Pupfish-LLC/claude-plugins).
+Built by [Pupfish](https://pupfish.io). Part of the [Pupfish Claude Marketplace](https://github.com/Pupfish-LLC/claude-plugins).
 
 This plugin is not affiliated with or endorsed by Anthropic. Claude and the model names are trademarks of Anthropic.
