@@ -19,11 +19,9 @@ Once a week, a scheduled Claude session runs a full review. The roles follow the
 | Role | Runs on | Why |
 | --- | --- | --- |
 | Coordinator (the session itself) | Opus 5.5 | Coordination and judgment calls |
-| Researcher | Sonnet 5.5, high | Research with sources |
+| Researcher | Sonnet 5.6, high | Research with sources. Provisional, like the plugin's own research pick |
 | Drafter, only when something changed | Fable 5.2, xhigh | Text other models follow, and recommendations people act on |
 | Auditor, only when something changed | Opus 5.5, xhigh | A fresh check by a different model from the drafter |
-
-One role does not follow the lineup for now. Version 3.0.0 moved the plugin's research pick to Sonnet 5.6 at high, marked provisional. The researcher in this review stays on Sonnet 5.5 at high until the owner decides otherwise.
 
 What it reviews:
 
