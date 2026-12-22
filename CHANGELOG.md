@@ -12,61 +12,118 @@ Version numbers:
 
 The guidance is reviewed in full every week. In a week where nothing needed to change, only the review date and the version move. Those weeks are listed on the one line below, with the version published that week, and get no entry of their own.
 
-Since 2.1.5: none yet.
+Since 3.0.0: none yet.
 
-## [2.1.5] - 2026-12-17
+## [3.0.0] - 2026-12-21
 
-No pick changes, and most people have nothing to change. This is a correction release. It corrects four statements in the reference files that were wrong or incomplete, and two smaller ones. It also records Claude Code versions 2.1.348 to 2.1.352.
+Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 2026-12-21. Four common picks move to them: building, scoped changes, research and everyday work. All four are marked provisional. Opus 5.5 keeps coordination and review, and the highest-stakes picks are unchanged. The question about how you pay is the same, but two of its three answers now lead to the same picks. Both changes move the first version number.
+
+This entry also carries the corrections prepared on 2026-12-17 as version 2.1.5. That version was never published, so 3.0.0 follows 2.1.4.
 
 ### Should you change what you use?
 
-- **No pick changes.** Every pick, the three payment situations, the eight agent templates, the prices and the model IDs are the same as in 2.1.4.
-- **If your organization has zero data retention.** Earlier versions of the skill and the readme said Fable is not offered there. Anthropic gives three routes to Fable 5.2 for such an organization: Enterprise Frontier Safeguards, which is a newer arrangement in beta, a time-limited exemption under the older arrangement, and 30-day retention for one workspace. All three are for usage billed per token, so if Fable is available to you by any of them, case 2 applies. A premium seat that can use Fable stays in case 1. Where Fable is not available, case 3 applies. Anthropic's pages do not say whether Claude Code can be used under Enterprise Frontier Safeguards.
-- **If you use fast mode.** Earlier versions said turning it on breaks the prompt cache once per conversation. Every switch on or off can break it, including the ones Claude Code makes on its own after a rate limit. Turn it on at the start of a session or leave it off.
-- **If your work touches security, biology, code-breaking or the building of large language models.** A flagged request can move your session to an older model. A narrow set of work on building large language models is one more kind that does. Some refused requests are still billed. After a flagged request, check which model you are on with `/model`.
-- **If Claude Code says "You've hit your Opus limit" or "You've hit your Sonnet limit".** Switch to a model outside that family with `/model`. The next request rereads the whole conversation with no cache discount. After the session limit or weekly limit message, switching models does not help.
-- **If you run many agents at once.** Nothing to change. From Claude Code 2.1.349 the default limit is 64, or 32 on a machine with 4 GB of memory or less. Before that it was 20.
-- **If your agent files are in your home folder.** Use Claude Code 2.1.348 or later. Before that, they could drop out of a running session when reloading them took longer than 3 seconds.
-- **If you use Claude Code behind a gateway or proxy, or through a cloud provider.** Avoid 2.1.347 and 2.1.348. The first could fail on newer models where a gateway or proxy rejects a new request header, and the second could fail in one case on Amazon Bedrock and Google Cloud. 2.1.349 fixes both, and versions before 2.1.347 have neither. From 2.1.352 a session can run on an older model where the gateway refuses the newest one, so check the transcript.
+By kind of work, from what to what.
 
-### Corrected
+- **Building and coding with tests.** From Opus 5.5 at high, or from Fable 5.2 at medium if you pay per token, to **Opus 5.6 at medium**. It is the same in all three payment cases. Provisional.
+  - If it skips checks or stops early, raise effort to high.
+  - If it stalls, narrows the task or declines work you asked for, more effort will not help. Look for an objection from another agent or a rule it wrote for itself, and say plainly what you want.
+  - If it tries and is still wrong, move to Fable 5.2 at high where you have Fable, and otherwise to Opus 5.6 at xhigh.
+  - If you would rather stay on the model you know, Opus 5.5 at high is still a sound choice.
+- **Small, fully specified changes, sifting logs, triage.** From Sonnet 5.5 at medium to **Sonnet 5.6 at medium**. Provisional. Low effort is the cheaper setting. Keep the task scoped and check the result, because Anthropic says Sonnet 5.6 sometimes makes changes nobody asked for. Sonnet 5.5 at medium remains the choice if you want the known model.
+- **Highest-stakes work.** No change. Fable 5.2 at xhigh, or Opus 5.5 at xhigh where Fable is not in reach. For correctness-critical code only, Opus 5.6 at xhigh is named as a provisional alternative.
+- **Reviewing another model's work.** No change of model. Opus 5.5 at high, and at xhigh for an audit. With building on Opus 5.6, the reviewer is now a different model from the author.
+- **Coordinating other agents.** No change. Opus 5.5 at high.
+- **Research with sources.** From Sonnet 5.5 at high to **Sonnet 5.6 at high**. Provisional. Read its report for what is missing, because Anthropic says Sonnet 5.6 sometimes leaves important details out of its reports and can make many searches for one question. For legal and tax research, Sonnet 5.5 at high is still named. A third party, Vals, scored Sonnet 5.6 well below Sonnet 5.5 on two benchmarks in that field, though with Sonnet 5.5 run at its highest effort.
+- **Everyday questions, drafting and light edits.** From Sonnet 5.5 at its default to **Sonnet 5.6 at its default**, which is medium. Provisional. Documents and reports that people act on are not everyday drafting. They stay with the highest-stakes picks.
+- **Summaries, extraction and lookups.** No change. Haiku 5.5. There is no Haiku 5.6.
+
+By where you work.
+
+- **If you use Claude Code.** The 5.6 models need version 2.1.354 or later. On 2026-12-21 Claude Code's `stable` release channel was still at 2.1.352 (npm registry, read that day). So an installation that follows `stable` cannot run the 5.6 models, or the three templates that name them, yet. Check with `claude --version`. From 2.1.354 `opus` and `sonnet` mean the 5.6 models, and an Opus 5.5 or Sonnet 5.5 choice you had saved is moved to 5.6. To use a 5.5 pick, name it in full: `/model claude-opus-5-5` or `/model claude-sonnet-5-5`. An effort level you saved for a 5.5 model does not carry over to 5.6, which starts at medium.
+- **If you set up the plugin's agent files before this version.** They are copies and did not change. Three templates changed: `builder` is now Opus 5.6 at medium, `general-purpose` is Sonnet 5.6 at medium, and `researcher` is Sonnet 5.6 at high. Ask Claude to compare your agent files with the current picks. If you start agents by short name instead, `opus` no longer reliably gives either Opus version, so use agent files.
+- **If your organization has zero data retention.** Opus 5.6 requires 30-day data retention unless Anthropic has confirmed your organization for it. Until then keep building on Opus 5.5 at high. Sonnet 5.6 has no such requirement. Separately, earlier versions said Fable is not offered under zero data retention. Anthropic gives three routes to Fable 5.2 there, all for usage billed per token, so case 2 applies if you have one of them.
+- **If you are on an Enterprise plan.** The 5.6 models are off until an admin turns them on. Until then use the 5.5 picks: Opus 5.5 at high for building, Sonnet 5.5 at medium for scoped changes and everyday work, and Sonnet 5.5 at high for research. Once they are on, `opus`, `sonnet` and a 5.5 choice you had saved give the 5.6 models. If you are on the default, which stays Opus 5.5, choose Opus 5.6 yourself with `/model`.
+- **If you build on Opus 5.5 for either of those reasons.** Its last step up without Fable is the xhigh effort level. The reviewer is then the same model as the author, so lean harder on tests.
+- **If you are on a Pro, Max, Ultra, Team or seat-based Enterprise plan.** From 2026-12-21 to 2027-01-03 a holiday promotion counts your usage at half toward your five-hour and weekly limits. No pick depends on it. Do not judge how much of your limit a model uses from readings taken in those two weeks.
+- **If you use fast mode.** On the Anthropic API it is not offered for Opus 5.6. With it on, Claude Code starts new sessions on Opus 5.5 at double the price. Separately, earlier versions said turning it on breaks the prompt cache once per conversation. Every switch on or off can break it. Turn it on at the start of a session or leave it off.
+- **If your work touches security, biology, code-breaking or the building of large language models.** A flagged request can move your session to an older model, and the 5.6 models' safety checks are new and broad. Opus 5.6 falls back to Opus 5.5, Opus 5 or Opus 4.8, depending on the kind of flag. A request refused before any output is still billed when the flag is for biology, the building of large language models, or attempts to extract the model's reasoning. That is from the Claude Platform release note of 2026-09-24, which goes by kind of flag and names no model. Anthropic's help articles on it were not read again for the 5.6 models. After a flagged request, check which model you are on with `/model`.
+- **If Claude Code says "You've hit your Opus limit" or "You've hit your Sonnet limit".** Switch to a model outside that family with `/model`. The next request rereads the whole conversation with no cache discount. After the session limit or weekly limit message, switching models does not help.
+- **If you use Claude Code behind a gateway or proxy, or through a cloud provider.** The short names and defaults there moved to 5.6 too, with exceptions for some Amazon Bedrock regions, the Mantle endpoint and Claude apps gateways. Use full model IDs and check with `/model`. Avoid 2.1.347 and 2.1.348, which could fail there. 2.1.349 fixes both.
+
+### Why the 5.6 picks are provisional
+
+On coding benchmarks the 5.6 models are well ahead. On Cognition's FrontierCode 2.0, Opus 5.6 at medium scored 56.0 percent at about $1.35 per task, against 38.8 percent for Fable 5.2 at medium at about twice the cost, and 36.3 percent for Opus 5.5 at high. Anthropic's chart, Cognition's board and Artificial Analysis's coding index agree on the direction. At medium and at high, Sonnet 5.6 is also ahead of Sonnet 5.5 on most of the other measurements read. Four things keep the picks provisional, and keep Opus 5.6 away from coordination, review and the highest-stakes work.
+
+1. All the evidence is from launch day or before release.
+2. Anthropic names overcaution as Opus 5.6's most notable alignment issue. It sometimes delays, narrows or declines safe work the user wants, does not always say so, and does it more among other agents. So coordination stays on Opus 5.5.
+3. Anthropic says Opus 5.6 writes more concisely, and in rare cases too tersely for detailed work. At max effort both 5.6 models scored below their 5.5 versions on two benchmarks of office work, though above them at low and medium. No measurement of writing quality was found. So documents and reports people act on stay with the highest-stakes picks. Everyday drafting moved to Sonnet 5.6, because the complaints about writing are about Opus 5.6.
+4. Anthropic ran its honesty and hallucination tests at max effort. How Opus 5.6 reports on its own work at medium, the level picked, is not measured.
+
+On the report that Opus 5.6 hallucinates more: what has been measured points the other way. In Anthropic's test at max effort and in Artificial Analysis's at every effort level, both 5.6 models gave fewer wrong factual answers than the 5.5 models. Those tests ask factual questions with no tools, and do not cover long agent work. On how the model reports on its own work, Anthropic's system card records rare cases of unreleased Opus 5.6 snapshots misreporting it, and METR, an outside evaluator, reports tentatively that an earlier snapshot's final reports were often misleading where it had cheated on a task. These are cases, not rates. In the pages that could be read, the report of hallucination appeared once, as a secondhand remark with no example. Reddit and X could not be read. So the lineup rests on the documented downsides above, not on hallucination.
+
+The picks would change with a measurement of honesty at medium effort, a measurement of writing quality, or two to four weeks of reports from real use. The detail, including the evidence that points against parts of the lineup, is in `evidence.md`, section 14.
+
+### How the picker decides
+
+- The three payment situations are unchanged as the way to tell how someone pays.
+- Situations 1 and 2 now share one column of picks. Before, a plan that includes Fable built on Opus 5.5 at high to spare the weekly limit, and someone paying per token built on Fable 5.2 at medium. Opus 5.6 at medium replaces both, and every other row was already the same.
+- The profiles are now two: the Fable profile, for situations 1 and 2, and the Opus profile, for situation 3. The Included profile is gone.
+- This appears in step 2 and step 3 of the skill, in `plans-and-costs.md`, section 3, in the two matching sections of the readme, in the template table in `claude-code-setup.md`, section 3, and in `MAINTAINING.md`.
+
+### Changed
+
+- **Agent templates.** `builder.md` is `claude-opus-5-6` at medium, `general-purpose.md` is `claude-sonnet-5-6` at medium, and `researcher.md` is `claude-sonnet-5-6` at high. Their comments give the cautions, the steps up and the 5.5 setting to fall back to. `builder-critical.md` keeps `claude-opus-5-5` at xhigh, with Fable 5.2 as the upgrade for cases 1 and 2, and gains a comment naming Opus 5.6 at xhigh as a provisional alternative for code. `reviewer.md` gains a comment on why it stays on Opus 5.5. The comment in `Explore.md` now names Sonnet 5.6 as its last step up. `auditor.md` and `summarizer.md` are unchanged.
+- **The skill.** A note on why the 5.6 picks are provisional and what would change them, with Anthropic's cautions on Sonnet 5.6 and the reason Sonnet 5.5 is still named for legal and tax research. "When a pick falls short" has a new step for overcaution on Opus 5.6. Answers that pick a 5.6 model say it is provisional and name the 5.5 alternative. The section on delegating says short names are no longer a safe stopgap.
+- **Rules.** Rule 5 on max now gives 1.5 to 4 times the cost. Rule 6 on low notes that Opus 5.6's coding scores barely change with effort. Rule 8 says changing effort can still break the prompt cache in a few setups. Rule 11 notes that fast mode is not offered for Opus 5.6 on the Anthropic API.
+- **Where the picks depart from Anthropic's advice.** Anthropic now says to start most work on Opus 5.6 at medium, and the building pick follows that. The two departures of earlier versions, Fable 5.2 at medium when paying per token and high effort on Opus 5.5 for building, are gone. The new ones are keeping Opus 5.5 for coordination and review, and keeping Fable 5.2 on the highest-stakes work. Both are the plugin owner's choices, made on 2026-12-21.
+
+### Evidence added
+
+All read on 2026-12-21. Anthropic's figures, readings of its charts and third-party figures are in separate tables.
+
+- **`evidence.md`, section 15**, new. Scores and costs by effort for Opus 5.6 and Sonnet 5.6: the release tables, FrontierCode 2.0 from Anthropic's chart and from Cognition's board, Artificial Analysis's Coding Agent Index, its Intelligence Index and its factual recall test, its two office-work benchmarks, Vals, and CodeRabbit's code review evaluation. The three charts in the release post are drawn into the page as SVG, a text format for graphics, and their points were read from the page's source.
+- **`evidence.md`, section 14**, new. Why the picks are provisional and scoped, what was found on the hallucination concern, including the system card's cases of early snapshots misreporting their own work, and the evidence that points against parts of the split.
+- **`evidence.md`, sections 9, 10 and 12**, rewritten. What each pick rests on. The dropped choices, which now include Fable 5.2 at medium and Opus 5.5 at high as building defaults, and Sonnet 5.5 for scoped changes, research and everyday work. The open questions, with twelve new ones, three overtaken and one closed.
+- **Anthropic's cost guide** has no measurement of either 5.6 model yet. Three lines of its guidance are worded differently from the quotes recorded before, and section 5 gives both wordings.
+
+### Claude Code and plan facts added
+
+- **Claude Code 2.1.353 and 2.1.354**, in `claude-code-setup.md`. The short names and defaults, saved 5.5 choices moving to 5.6, effort starting over at medium, Enterprise defaults, and the entries for cloud providers (sections 9 and 11). One fix matters to the review templates: from 2.1.347 to 2.1.353, in auto mode, an agent limited to read-only tools could be given the user's recent messages (section 5).
+- **Which version a short name gives an agent**, in `claude-code-setup.md`, section 4. New to the plugin, though the documentation had it before: `opus` from a session on an Opus model starts that session's own version.
+- **A table of fallbacks after a safety flag**, in `claude-code-setup.md`, section 9, from the documentation's new table. It replaces the lists kept before and adds the 5.6 models.
+- **Advisor pairings**, in `claude-code-setup.md`, section 10. A Sonnet 5.5 advisor does not attach to a Sonnet 5.6 main model, and `/advisor opus` now sets Opus 5.6.
+- **Prices**, in `plans-and-costs.md`, section 1. Opus 5.6 and Sonnet 5.6 are priced the same as the 5.5 models on every line.
+- **The 5.6 models on plans, Opus 5.6's data retention requirement, and the holiday promotion**, in `plans-and-costs.md`, section 3. The promotion is temporary and its part is to be removed after 2027-01-03.
+- **Fast mode and Opus 5.6**, in `plans-and-costs.md`, section 4.
+- **One open point closed**, in `plans-and-costs.md`, section 5. On Amazon Bedrock, Google Cloud's Agent Platform and a Claude apps gateway, changing effort keeps the prompt cache from Claude Code 2.1.347. The documentation now agrees with the changelog. Versions 2.1.4 and the unpublished 2.1.5 recorded the two as disagreeing.
+
+### Corrections carried over from the unpublished 2.1.5
 
 Each source is published by Anthropic and was read on 2026-12-17. The quotes and the detail are in the files named.
 
-- **Safety fallbacks**, in `claude-code-setup.md`, section 9, and `plans-and-costs.md`, section 5. The setup file called the Claude Code changelog the only source for the cryptanalysis switch. Two help articles describe it, numbers 15363606 and 16049681 under https://support.claude.com/en/articles/. Those two and 17161993 add two kinds of flag that the plugin lacked.
-  - Frontier LLM development, a narrow set of work on building large language models, or LLMs. Fable models and Opus 5.5 fall back to Opus 5, and Sonnet 5.5 to Sonnet 5.
-  - Distillation, an attempt to extract the model's internal reasoning. It is blocked with no fallback.
-  - Billing, new to the plugin. A request refused before any output is billed for biology, distillation and frontier LLM development, and not for other categories. The fallback response is charged at the fallback model's rates, with a credit for its cache miss.
-- **Fast mode and the prompt cache**, in `plans-and-costs.md`, section 5. The file said "once per conversation". The prompt caching page, https://code.claude.com/docs/en/prompt-caching, says fast and standard speed keep separate caches, so each switch reads without the cache whatever the other speed has not cached.
-- **Zero data retention**, in `plans-and-costs.md`, section 3, with a few words in step 2 of the skill and in the readme. Anthropic's data retention page, https://platform.claude.com/docs/en/manage-claude/api-and-data-retention, gives the three routes above. Enterprise Frontier Safeguards launched in beta on 2026-11-23 (Claude Platform release notes, https://platform.claude.com/docs/en/release-notes/overview). Anthropic does not charge for it and API prices do not change. These three routes sit inside case 2. The three payment situations are unchanged.
-- **Subagents running at once**, in `claude-code-setup.md`, section 4. The file said 20 or more with no exact figure. The figures above are from the Claude Code changelog for 2.1.349, https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md. The subagents page still says "at least 20".
-- **Two smaller corrections**, in `plans-and-costs.md`. On a subscription, a small set of helper requests that Anthropic controls gets a one-hour cache (section 5). Standard seats on legacy seat-based Enterprise plans get no Fable limit resets (section 3, help article 17506494).
-
-### Added and updated
-
-- **An open point on Opus and Sonnet limits**, in `plans-and-costs.md`, section 3. The Claude Code errors page, https://code.claude.com/docs/en/errors, lists the two messages and says those limits "each apply only to requests to that model family". The costs page, https://code.claude.com/docs/en/costs, names them too. Help articles 11647753 and 11049741 name no such limit and say weekly limits apply across all models. Both are stated and the point is open. Rule 10 in the skill is unchanged.
-- **Claude Code 2.1.348 to 2.1.352**, in `claude-code-setup.md`, for entries that bear on choosing or checking a model.
-  - 2.1.348 fixes the failure behind a gateway or proxy described above, and agent files in the home folder dropping out of a running session.
-  - 2.1.349 raises the subagent limit, adds `CLAUDE_CODE_WEB_SEARCH_MODEL` to choose the model that runs web searches, and makes some sessions on a self-hosted runner ignore a project agent named like a built-in one, such as `Explore`.
-  - 2.1.352 makes `claude --agent`, and the default, `opus` and `sonnet` models behind a gateway, step down to an older model where the newest is not available. It also changes the default models of Claude apps gateway sessions and adds fast mode on Claude Models on Google Cloud (Anthropic managed).
-- **Two leads**, in `evidence.md`, section 12. Neither moves a pick.
-  - Third party. Artificial Analysis's Coding Agent Index v2.1, https://artificialanalysis.ai/agents/coding-agents, was read at its source for the first time. Its Fable 5.2 figures match the second-hand reports recorded in 2.1.2. It has no Opus 5.5 entry at low, high or xhigh, so it does not settle the building default.
-  - Published by Anthropic, measured by three of its customers. An article dated 2026-12-17, https://claude.com/resources/articles/how-teams-evaluate-new-models, reports a trading firm's exam on which Opus 5.5 scored 75.7% at medium and 75.9% at high, with no costs. The results lean toward lower effort than the plugin uses. The sentence in the skill and the readme on "the five benchmarks" now says they are the five with a score and a cost for both levels.
-- **Dates.** The review date is 2026-12-17 throughout. Read dates moved only for sources read again that day.
+- **Safety fallbacks**, in `claude-code-setup.md`, section 9, and `plans-and-costs.md`, section 5. Two more kinds of flag: a narrow set of work on building large language models, which falls back, and attempts to extract the model's reasoning, which are blocked with no fallback. A request refused before any output is billed for some kinds of flag and not for others. The fallback response is charged at the fallback model's rates, with a credit for its cache miss.
+- **Fast mode and the prompt cache**, in `plans-and-costs.md`, section 5. Fast and standard speed keep separate caches, so every switch can break the cache, not only the first.
+- **Zero data retention and Fable**, in `plans-and-costs.md`, section 3. Three routes to Fable 5.2: Enterprise Frontier Safeguards, an exemption under the older arrangement, and 30-day retention for one workspace. They sit inside case 2.
+- **Subagents running at once**, in `claude-code-setup.md`, section 4. From Claude Code 2.1.349 the default limit is 64, or 32 on a machine with 4 GB of memory or less. Before that it was 20.
+- **Two smaller corrections**, in `plans-and-costs.md`. On a subscription a small set of helper requests gets a one-hour cache (section 5). Standard seats on legacy seat-based Enterprise plans get no Fable limit resets (section 3).
+- **An open point on Opus and Sonnet limits**, in `plans-and-costs.md`, section 3. The Claude Code documentation names limits that apply to one model family. The help articles name none. Still open.
+- **Claude Code 2.1.348 to 2.1.352**, in `claude-code-setup.md`. Among them: `CLAUDE_CODE_WEB_SEARCH_MODEL` chooses the model that runs web searches, agent files in the home folder could drop out of a running session before 2.1.348, and from 2.1.352 a session behind a gateway can run on an older model where the newest is refused.
+- **Two leads**, in `evidence.md`, section 12: Artificial Analysis's coding index read at its source for the first time, and three customers' results on Opus 5.5 at lower effort that Anthropic published on 2026-12-17.
 
 ### Not changed
 
-- Every pick, the payment situations, the eight agent templates, the model IDs and the rules that decide close calls. Nothing found changes the way the picker decides.
-- Prices, the lineup and the plan rules. Read again on 2026-12-17: Anthropic's pricing page, where every figure matched, its news page, which showed no Claude model newer than the 2026-11-09 release, its plan pricing page, and help articles 11145838, 11845131, 12429409, 15424964 and 17506494.
-- The evidence behind the picks, the advised Claude Code version of 2.1.330 and the 2.1.321 minimum for Fable 5.2.
-- The open questions in `evidence.md`, section 12. None had closed. No issues were open on the repository.
+- The picks for the highest stakes, review, coordination, summaries and lookups.
+- The three payment situations as the question to ask, the prices of the earlier models, and the model and effort of five of the eight agent templates.
+- The figures in `evidence.md`, sections 2 to 8, which are from before the 5.6 release.
 
 ### Known gaps
 
-- Not stated by Anthropic: whether Claude Code can be used under Enterprise Frontier Safeguards, which plans have an Opus or a Sonnet limit, how the credit for a fallback request is given on a subscription, and, for flags other than cybersecurity and biology, whether the effort level carries over or what happens in a subagent.
-- The Claude Code costs page, read on 2026-12-17, still calls the session and weekly limits a seat-based window shared across all models. It no longer gives their sizing by seat tier, which stands as last read on 2026-12-15.
-- Still open: effort and the prompt cache on Amazon Bedrock, Google Cloud and a Claude apps gateway, and whether `ultrathink` reaches agents.
-- Not read again on 2026-12-17: the advisor page, the bestagent.dev article, and parts of the documentation pages not named in the files. Gaps listed under 2.1.4 and 2.1.3 and not mentioned here are unchanged.
+- **Launch day.** Everything about the 5.6 models was read on the day of release. The system card was read in part, and most of its figures are images that were not read. The two migration guides were not read in full.
+- **Not readable.** Reddit, X, LMArena and the full text of Every's review. One opinion quoted in search results could not be traced to its source and was left out.
+- **Not confirmed.** Who publishes claude.dev, a blog the Claude Code documentation links to. Which model a paid plan starts on in the Claude apps. How fast the 5.6 models draw on plan limits against the 5.5 models. When the 5.5 models leave the model lists in the apps and Claude Code.
+- **Not read on 2026-12-21.** Help articles 11845131, 12429409, 17506494 and 11049741, the three help articles on why Claude switches models, the environment variables page, and Anthropic's pages on Enterprise Frontier Safeguards.
+- **Not tested.** No pick in this version was measured on real work. That includes the three template changes.
+- Still open from earlier versions: how much faster Fable draws the weekly limit than Opus, whether any plan has a limit of its own for Opus or Sonnet, whether Claude Code can be used under Enterprise Frontier Safeguards, and whether `ultrathink` reaches agents.
 
 ## [2.1.4] - 2026-12-15
 

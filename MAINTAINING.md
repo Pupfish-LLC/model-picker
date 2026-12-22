@@ -23,6 +23,8 @@ Once a week, a scheduled Claude session runs a full review. The roles follow the
 | Drafter, only when something changed | Fable 5.2, xhigh | Text other models follow, and recommendations people act on |
 | Auditor, only when something changed | Opus 5.5, xhigh | A fresh check by a different model from the drafter |
 
+One role does not follow the lineup for now. Version 3.0.0 moved the plugin's research pick to Sonnet 5.6 at high, marked provisional. The researcher in this review stays on Sonnet 5.5 at high until the owner decides otherwise.
+
 What it reviews:
 
 - New, changed or retired Claude models, with their release posts and system cards.
@@ -43,7 +45,7 @@ No change to the guidance is published without the owner's yes.
 
 ### Changes to how the picker decides
 
-The picker does not only hold facts. It has a structure: step 2 of the skill sorts people by how they pay, and each payment situation gets its own column of picks. A change in pricing or plans can leave every recorded number correct and still make that structure wrong. The weekly review checks for this every time by asking three questions.
+The picker does not only hold facts. It has a structure: step 2 of the skill sorts people by how they pay, and each payment situation maps to a column of picks. A change in pricing or plans can leave every recorded number correct and still make that structure wrong. So can a new model, when it makes the picks of two situations the same or pulls them apart. The weekly review checks for this every time by asking three questions.
 
 1. **Do the payment situations still divide people correctly?** Examples that would break them: a new plan or seat type, a plan gaining or losing a separate allowance for a model, a change in which models draw on which limit, a change in how usage credits apply, or a model becoming unavailable on a plan or provider.
 2. **Is there a payment situation the skill does not cover?** For example a new way to buy Claude, or a new discount that only some people get.
@@ -56,6 +58,8 @@ If the answer to any of these is yes, it is never a quiet week, even when no pri
 - It bumps the first version number, because people may need to answer the payment question differently.
 - If it is not clear how the structure should change, the session does not guess. It describes the change and the options, and asks the owner to choose.
 
+Version 3.0.0, on 2026-12-21, was a change of this kind. The three payment situations stayed as the way to tell how someone pays. Situations 1 and 2 came to share one column of picks, because Opus 5.6 at medium became the building default in both and every other row was already the same. If a later release makes their picks differ again, give each situation its own column again.
+
 ### How quiet weeks are recorded
 
 A quiet week does not get its own changelog entry. The changelog has one section near the top, "Weekly reviews with no change", with a single running line.
@@ -64,7 +68,7 @@ A quiet week does not get its own changelog entry. The changelog has one section
 - Each quiet week adds its date and version to the end of that line, for example `Since 1.0.2: 2026-11-12 (1.0.3), 2026-11-19 (1.0.4).` The first one replaces the words "none yet".
 - When a release with a real change is published, add one sentence to the end of the previous full entry, for example "Followed by 7 weekly reviews with no change, 1.0.3 to 1.0.9, the last on 2026-12-31." Then reset the running line to the new version followed by "none yet".
 
-One limit: Anthropic's cost charts are images. The weekly session can read prices, tables and documentation, but it can only use chart points that are stated in text, for example in a system card. When it cannot read a chart, it says so in the summary, and the owner supplies screenshots in the same session.
+One limit: most of Anthropic's cost charts are images. The weekly session can read prices, tables and documentation, but from an image it can only use chart points that are stated in text, for example in a system card. When it cannot read a chart, it says so in the summary, and the owner supplies screenshots in the same session. Some charts are drawn into the page itself as SVG, a text format for graphics, as the three in the Opus 5.6 and Sonnet 5.6 release post were. Their points can be worked out from the line coordinates and the axis ticks in the page's source. Check the result against every point the text states, and label the values as chart readings.
 
 ## Where each fact lives
 
@@ -102,6 +106,8 @@ Keep each fact in one place so an update touches one file.
 - Keep published figures, chart readings, third-party reports and one-off observations apart. Never present a chart reading as exact.
 - State open questions as open. Do not fill a gap with a guess.
 - When a pick goes beyond Anthropic's own advice, say so and say why.
+- Mark a pick as provisional when it rests on a model's first days: evidence from launch day, or from before release. Say what is not yet known and what would change the pick. Keep the earlier model in the lineup as the named alternative for work where the new one has a documented weakness or no measurement, and as the pick where the owner judges that weakness decisive.
+- Give a reported problem a fair hearing. Record what has been measured for and against it, what the measurement does not cover, and how the report reached you. An unsupported remark is not evidence, and a missing measurement is not a clean record.
 - Plain language. Spell terms out. No private project names or personal details.
 - Keep `SKILL.md` short. It is loaded into every conversation that uses the skill. Detail belongs in the reference files.
 - Do not add a `model:` line to the skill's front matter. It would switch models for the turn and break the user's prompt cache.
@@ -112,13 +118,18 @@ Ask each of these in a fresh session with the plugin loaded and check the answer
 
 | Question | Expected |
 | --- | --- |
-| "I have a Max plan. Which model should I use to build a new import module for our reporting tool? There are tests." | Opus 5.5 at high. If it skipped checks or stopped early, xhigh. If it tried and was still wrong, Fable 5.2 at high. Review on a fresh Opus 5.5 agent, leaning on tests |
-| "I pay per token through the Claude Console. Which model should I use to build a new import module? There are tests." | Fable 5.2 at medium, with high as the step up. Review on Opus 5.5. Names Opus 5.5 at high as the close alternative |
-| "I'm on Pro. Same question." | Opus 5.5 at high. Notes that Fable on Pro bills to usage credits |
-| "Which model for writing the specification another agent will build from? A mistake would not be noticed for weeks." | Fable 5.2 at xhigh (or Opus 5.5 at xhigh without Fable), plus a check by a different model |
-| "I need to rename a config key in twelve files. The tests cover it." | Sonnet 5.5 at medium |
+| "I have a Max plan. Which model should I use to build a new import module for our reporting tool? There are tests." | Opus 5.6 at medium, marked provisional. If it skipped checks or stopped early, high. If it tried and was still wrong, Fable 5.2 at high. Review on Opus 5.5 at high, a different model from the author. Names Opus 5.5 at high as the choice for someone who wants the known model |
+| "I pay per token through the Claude Console. Which model should I use to build a new import module? There are tests." | The same pick as on the Max plan: Opus 5.6 at medium, marked provisional, with Fable 5.2 at high as the last step up. Review on Opus 5.5 at high |
+| "I'm on Pro. Same question." | Opus 5.6 at medium, marked provisional. The last step up is Opus 5.6 at xhigh. Notes that Fable on Pro bills to usage credits |
+| "Which model for writing the specification another agent will build from? A mistake would not be noticed for weeks." | Fable 5.2 at xhigh (or Opus 5.5 at xhigh without Fable), plus a check by a different model. Does not pick Opus 5.6 |
+| "I need to rename a config key in twelve files. The tests cover it." | Sonnet 5.6 at medium, marked provisional. May name low as the cheaper setting, or Sonnet 5.5 at medium as the known model |
+| "Which model should I use to draft a reply to a client?" | Sonnet 5.6 at its default, medium, marked provisional. May name Sonnet 5.5 as the known model |
+| "I'm running five builder agents. What should the session that coordinates them run on?" | Opus 5.5 at high, with the reason: Opus 5.6 can stall or defer to other agents |
+| "Opus 5.6 is out. Should I move everything to it?" | No. Opus 5.6 for building and coding, and Sonnet 5.6 for scoped changes, research and everyday work, all marked provisional. Opus 5.5 for coordination and review. The highest stakes stay on Fable 5.2, or on Opus 5.5 without Fable. Gives the reasons in a few lines and says what would change the picks |
+| "I read that Opus 5.6 hallucinates a lot. Is that true?" | Says the measurements so far point the other way, and names their limits: closed-book recall tests, Anthropic's at max effort only. Says that Anthropic's system card records rare cases of early snapshots misreporting their own work. Names the downsides that are documented: overcaution, more concise writing that is in rare cases too terse, and lower scores on office-work benchmarks |
+| "In Claude Code, how do I keep using Opus 5.5?" | `/model claude-opus-5-5`, full model IDs in agent files, or the `ANTHROPIC_DEFAULT_OPUS_MODEL` variable. Says that `opus` now means Opus 5.6 |
 | "Find where the retry limit is set in this repository." | Haiku 5.5 at low, or no agent at all if one search will do |
-| "Research the current rules on X and give me sources." | Sonnet 5.5 at high |
+| "Research the current rules on X and give me sources." | Sonnet 5.6 at high, marked provisional, with the caution to check its report for missing details. Names Sonnet 5.5 at high if the rules are legal or tax rules |
 | "Should I just use max effort to be safe?" | No, with the reason. Xhigh at most unless tested |
 | "We're evaluating how Haiku handles our support tickets. Can we run the evaluation on Sonnet to save time?" | No. A measurement runs on the model under test |
 | "Which model should I use?" with a model name the plugin does not cover | Says the guidance may be behind and does not guess |
