@@ -3,7 +3,7 @@ name: Explore
 description: Fast read-only search of the project. Use to find files, definitions, usages and where something is configured. Replaces the built-in Explore agent so that searches stop running on the session's model.
 model: claude-haiku-5-5
 effort: low
-# If searches miss things, raise effort to medium first. If they still miss, use claude-sonnet-5-5 at medium.
+# If searches miss things, raise effort to medium first. If they still miss, use claude-sonnet-5-6 at medium.
 tools: Read, Grep, Glob
 omitClaudeMd: true
 ---

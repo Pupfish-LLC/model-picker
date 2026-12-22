@@ -25,15 +25,19 @@ The plugin comes with eight.
 | Agent | What it is for | Model and effort |
 | --- | --- | --- |
 | `builder-critical` | Work that must be correct | Opus 5.5, xhigh |
-| `builder` | Other substantial building | Opus 5.5, high |
+| `builder` | Other substantial building | Opus 5.6, medium (provisional) |
 | `auditor` | A fresh review of `builder-critical` work | Opus 5.5, xhigh |
 | `reviewer` | A fresh review of `builder` work | Opus 5.5, high |
-| `general-purpose` | One clearly specified change, or sifting a log | Sonnet 5.5, medium |
-| `researcher` | Research with sources | Sonnet 5.5, high |
+| `general-purpose` | One clearly specified change, or sifting a log | Sonnet 5.6, medium (provisional) |
+| `researcher` | Research with sources | Sonnet 5.6, high (provisional) |
 | `summarizer` | Summarize, classify, extract | Haiku 5.5, medium |
 | `Explore` | Searching your files | Haiku 5.5, low |
 
 You do not need all eight. `Explore` and `general-purpose` alone stop quick searches and small jobs from running on your session's model. Add the others when you run larger builds.
+
+Three of the eight changed in version 3.0.0. `builder` moved from Opus 5.5 at high to Opus 5.6 at medium. `general-purpose` and `researcher` moved from Sonnet 5.5 to Sonnet 5.6, each at the effort it had. Both models were released on 2026-12-21, so these three picks are provisional, and they need Claude Code 2.1.354 or later. The reviewing agents stay on Opus 5.5 on purpose, so that work built on Opus 5.6 is checked by a different model. The [readme](../README.md#the-56-picks-are-provisional) gives the reasons.
+
+Agent files you copied earlier do not change when the plugin updates. To move them, ask Claude to compare your agent files with the current picks. To keep an agent on the model you know, leave `builder` on Opus 5.5 at high, and the other two on Sonnet 5.5. Those are also the settings to use where your organization cannot use the 5.6 models yet. With `builder` on Opus 5.5, the `reviewer` agent is the same model as the author, so rely more on your tests. For legal and tax research, keep `researcher` on Sonnet 5.5 at high.
 
 ## Set it up
 
@@ -43,7 +47,7 @@ Ask Claude:
 
 Claude will:
 
-1. Ask [how you pay for Claude](../README.md#the-first-thing-it-needs-to-know), and whether the agents are for this project or all your projects. If Fable suits how you pay, it moves one or both of the builder agents up to Fable.
+1. Ask [how you pay for Claude](../README.md#the-first-thing-it-needs-to-know), and whether the agents are for this project or all your projects. If Fable is in reach for you, it moves the `builder-critical` agent up to Fable.
 2. Check for settings that would override the agent files, and tell you what it finds.
 3. Copy the files you want. It asks before replacing anything you already have.
 4. Test each agent and tell you which model and effort it really ran on.

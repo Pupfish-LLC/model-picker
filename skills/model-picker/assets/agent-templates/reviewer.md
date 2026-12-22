@@ -1,6 +1,7 @@
 ---
 name: reviewer
 description: Independent review of finished building work, by a fresh agent that did not see it being written. Use after builder finishes, before the work is merged or accepted. Read-only.
+# Stays on Opus 5.5 on purpose. With the builder on Opus 5.6, the reviewer is a different model from the author.
 model: claude-opus-5-5
 effort: high
 # Read-only on purpose. Adding Bash would let it run tests, and would also let it change files.

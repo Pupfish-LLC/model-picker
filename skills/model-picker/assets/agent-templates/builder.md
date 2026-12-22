@@ -1,11 +1,14 @@
 ---
 name: builder
 description: Leads substantial building and coding work that has tests or another clear check. The default agent for real work that is not correctness-critical.
-# Ships on Opus so that a copied file never bills Fable to usage credits. This is the pick for cases 1 and 3 (Included and Opus profiles).
-# Case 2 (pay per token, Fable profile): upgrade to model: claude-fable-5-2 with effort: medium. If medium falls short, raise effort to high.
-# Case 1, when this falls short: if it skipped checks or stopped early, raise effort to xhigh. If it clearly tried and was still wrong, use model: claude-fable-5-2 with effort: high.
-model: claude-opus-5-5
-effort: high
+# Provisional pick, set on 2026-12-21, the day Opus 5.6 was released. It is the pick in all three cases. It needs Claude Code 2.1.354 or later.
+# If it skipped checks or stopped early, raise effort to high.
+# If it stalled, narrowed the task or declined work you asked for, more effort will not help. Look for an objection from another agent or a rule it wrote for itself, and say plainly what you want done.
+# If it clearly tried and was still wrong: cases 1 and 2, use model: claude-fable-5-2 with effort: high. Case 3, raise effort to xhigh.
+# To stay on the known model, or where Opus 5.6 cannot be used (zero data retention without Anthropic's approval, or an Enterprise plan where it is off): model: claude-opus-5-5 with effort: high.
+# On claude-opus-5-5 the last step up in case 3 is effort: xhigh. The reviewer is then the same model as the author, so lean harder on tests.
+model: claude-opus-5-6
+effort: medium
 ---
 
 You lead a substantial piece of building work.

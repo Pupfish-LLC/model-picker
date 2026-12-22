@@ -2,7 +2,9 @@
 
 > **Use the right Claude model for the job.** Ask Claude which model and effort level a piece of work needs, and get one clear pick with the reason behind it.
 
-Current as of **2026-12-17**. Covers Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5.
+Current as of **2026-12-21**. Covers Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5.
+
+Opus 5.6 and Sonnet 5.6 came out on 2026-12-21. The plugin now picks Opus 5.6 for building and coding, and Sonnet 5.6 for small, clearly specified changes, research and everyday work. It marks all of those picks as provisional. It keeps Opus 5.5 for coordinating agents and for review, and keeps the highest-stakes work where it was. [Why](#the-56-picks-are-provisional) is below.
 
 The best model choices are reevaluated every week, so [update the plugin](#how-it-stays-current) now and then to get the latest picks.
 
@@ -70,11 +72,12 @@ You can also call it directly with `/model-picker`.
 What an answer looks like:
 
 ```
-Pick: Sonnet 5.5, medium
+Pick: Sonnet 5.6, medium. Provisional, the model is new.
 Why: The change is fully specified and your tests will catch a miss, so
      this is scoped work that does not need a larger model.
-If it falls short: raise effort to high before moving to Opus 5.5.
-How to set it: /model claude-sonnet-5-5 and /effort medium at the start
+If it falls short: raise effort to high before moving to Opus 5.6.
+     To stay on the known model, use Sonnet 5.5 at medium.
+How to set it: /model claude-sonnet-5-6 and /effort medium at the start
      of the session.
 ```
 
@@ -102,36 +105,44 @@ The second needs the [agent files set up](docs/agent-setup.md) first. It makes e
 
 The right pick depends on how you pay, so Claude may ask one question:
 
-1. **Fable is included in your plan's weekly limit.** This is Max, Ultra, and premium seats on Team and on legacy seat-based Enterprise plans. Fable can use up to 50 percent of your weekly limit. It draws on the same weekly limit as the other models and uses it faster, so it is not a separate allowance. Opus 5.5 at high effort is the default for substantial work. Fable 5.2 is kept for the highest-stakes work, and for building work where Opus 5.5 clearly tried and was still wrong.
-2. **You pay per token.** This is a key from the Claude Console, a cloud provider, or a usage-based Enterprise plan, which includes self-serve Enterprise. Fable 5.2 at medium costs about the same per task as Opus 5.5 at high, so Fable 5.2 at medium is the default for substantial work where Fable is offered.
-3. **Fable bills to usage credits, or is not available.** This is Pro, and standard seats on Team and on legacy seat-based Enterprise plans. It also applies when your Fable share is used up, under a zero data retention arrangement that does not allow Fable, and where an Enterprise admin has not turned Fable on. Opus 5.5 at high is the default, with Fable saved for the hardest work. If you choose to pay for Fable with usage credits, you pay per token for that work, so case 2 applies to it. If your organization has zero data retention and can use Fable, go by how you pay. Case 2 applies if you pay per token, for example on Enterprise Frontier Safeguards. Case 1 applies on a premium seat.
+1. **Fable is included in your plan's weekly limit.** This is Max, Ultra, and premium seats on Team and on legacy seat-based Enterprise plans. Fable can use up to 50 percent of your weekly limit. It draws on the same weekly limit as the other models and uses it faster, so it is not a separate allowance.
+2. **You pay per token.** This is a key from the Claude Console, a cloud provider, or a usage-based Enterprise plan, which includes self-serve Enterprise.
+3. **Fable bills to usage credits, or is not available.** This is Pro, and standard seats on Team and on legacy seat-based Enterprise plans. It also applies when your Fable share is used up, under a zero data retention arrangement that does not allow Fable, and where an Enterprise admin has not turned Fable on. If you choose to pay for Fable with usage credits, you pay per token for that work, so case 2 applies to it. If your organization has zero data retention and can use Fable, go by how you pay. Case 2 applies if you pay per token, for example on Enterprise Frontier Safeguards. Case 1 applies on a premium seat.
+
+From version 3.0.0, cases 1 and 2 get the same picks. In both, Opus 5.6 at medium effort is the default for substantial work, and Fable 5.2 is kept for the highest-stakes work and for building work where Opus 5.6 clearly tried and was still wrong. The two cases still differ in what Fable costs you: a share of your weekly limit in case 1, dollars in case 2. In case 3, Opus 5.6 at medium is the default as well, and Opus 5.5 at the xhigh effort level takes the highest-stakes work.
 
 If you are not sure, open the `/model` picker in Claude Code. "Requires usage credits" on the Fable row means the third case. So does a Fable row that is missing or grayed out. No such label, together with a Fable bar on your usage page, means the first.
 
 The Free plan is outside these picks. It has no Opus, no Fable and no Claude Code.
 
-The plan rules are from Anthropic's help pages, read on 2026-11-09, 2026-11-12, 2026-11-19, 2026-12-09, 2026-12-15 and 2026-12-17. The `/model` label is from the Claude Code documentation, read on 2026-11-09, 2026-11-12, 2026-12-09, 2026-12-15 and 2026-12-17. The lines on zero data retention are from Anthropic's developer documentation, read on 2026-12-17. The Free plan facts are from Anthropic's plan pricing page, read on 2026-11-09. The sources are in [`plans-and-costs.md`](skills/model-picker/references/plans-and-costs.md).
+The plan rules are from Anthropic's help pages, read on 2026-11-09, 2026-11-12, 2026-11-19, 2026-12-09, 2026-12-15, 2026-12-17 and 2026-12-21. The `/model` label is from the Claude Code documentation, read on 2026-11-09, 2026-11-12, 2026-12-09, 2026-12-15, 2026-12-17 and 2026-12-21. The lines on zero data retention are from Anthropic's developer documentation, read on 2026-12-17 and 2026-12-21. The Free plan facts are from Anthropic's plan pricing page, read on 2026-11-09 and 2026-12-21. The sources are in [`plans-and-costs.md`](skills/model-picker/references/plans-and-costs.md).
 
 ## The current picks at a glance
 
-Three kinds of work depend on which case you are in.
+Three kinds of work depend on which case you are in. Cases 1 and 2 share a column.
 
-| The work | Case 1: Fable included in your plan | Case 2: you pay per token | Case 3: Fable on usage credits, or not available |
-| --- | --- | --- | --- |
-| Highest stakes, where a wrong answer would be silent and costly | Fable 5.2, xhigh | Fable 5.2, xhigh | Opus 5.5, xhigh |
-| Substantial building and coding with tests | Opus 5.5, high. If it skips checks or stops early, xhigh. If it tries and is still wrong, Fable 5.2, high | Fable 5.2, medium. Step up to high | Opus 5.5, high |
-| Independent review of another model's work | Opus 5.5, xhigh for highest-stakes work built on Fable, high for other work built on Fable. A fresh Opus 5.5 agent, high, for work built on Opus | Opus 5.5, high | A fresh Opus 5.5 agent, high |
+| The work | Cases 1 and 2: Fable included in your plan, or you pay per token | Case 3: Fable on usage credits, or not available |
+| --- | --- | --- |
+| Highest stakes, where a wrong answer would be silent and costly | Fable 5.2, xhigh | Opus 5.5, xhigh |
+| Substantial building and coding with tests (provisional) | Opus 5.6, medium. If it skips checks or stops early, high. If it tries and is still wrong, Fable 5.2, high | Opus 5.6, medium. If it skips checks or stops early, high. If it tries and is still wrong, xhigh |
+| Independent review of another model's work | Opus 5.5, high, for work built on Opus 5.6. Opus 5.5, xhigh, for highest-stakes work built on Fable | Opus 5.5, high, for work built on Opus 5.6. A fresh Opus 5.5 agent, xhigh, for highest-stakes work |
 
 The rest is the same in every case.
 
 | The work | Every case |
 | --- | --- |
 | Coordinating other agents | Opus 5.5, high |
-| Scoped, fully specified changes. Sifting logs | Sonnet 5.5, medium |
-| Research with sources | Sonnet 5.5, high |
-| Everyday questions and drafting | Sonnet 5.5, default |
+| Scoped, fully specified changes. Sifting logs | Sonnet 5.6, medium (provisional) |
+| Research with sources | Sonnet 5.6, high (provisional). For legal and tax research, Sonnet 5.5, high |
+| Everyday questions and drafting | Sonnet 5.6, default (provisional) |
 | Summarize, classify, extract at volume | Haiku 5.5, medium |
 | Read-only search and lookup | Haiku 5.5, low |
+
+If you would rather stay on the models you know, these are still sound choices: Opus 5.5 at high for building, Sonnet 5.5 at medium for scoped changes and everyday work, and Sonnet 5.5 at high for research.
+
+**In Claude Code, the short names moved.** From version 2.1.354, `opus` and `sonnet` mean the 5.6 models, and a 5.5 choice you had saved was moved to 5.6. To use a 5.5 pick, name it in full, for example `/model claude-opus-5-5` or `/model claude-sonnet-5-5`. On Enterprise plans the 5.6 models stay off until an admin turns them on, and Opus 5.5 stays the default even then.
+
+**Where the 5.6 models cannot be used.** Opus 5.6 requires 30-day data retention. An organization with zero data retention can use it only once Anthropic has confirmed it. Until then, build on Opus 5.5 at high. On an Enterprise plan where the 5.6 models are still off, use the 5.5 choices listed under the tables above. When you build on Opus 5.5, its last step up in case 3 is the xhigh effort level. The reviewer is then the same model as the author, so lean harder on tests.
 
 A few rules do most of the work:
 
@@ -144,19 +155,33 @@ A few rules do most of the work:
 
 ## What it is based on, and its limits
 
-The picks come from Anthropic's published release tables, its charts of benchmark score against cost per task and its guide to cost and intelligence, plus the Claude Code documentation and changelog. Each number in the plugin is labeled as published by Anthropic, read from a chart, reported by a third party, or observed once in real use.
+The picks come from Anthropic's published release tables, its charts of benchmark score against cost per task, its system cards and its guide to cost and intelligence, plus the Claude Code documentation and changelog. For Opus 5.6 and Sonnet 5.6 they also rest on independent benchmark boards. Each number in the plugin is labeled as published by Anthropic, read from a chart, reported by a third party, or observed once in real use.
 
 Please keep these limits in mind:
 
-- **The figures are Anthropic's own, not measurements on your work.** They are a well-supported starting point. If a choice matters to you, measure it on your own tasks.
+- **The figures are not measurements on your work.** They are a well-supported starting point. If a choice matters to you, measure it on your own tasks.
 - **Chart readings are approximate.** Gaps of two or three points between two picks are within normal noise.
-- **Two picks go further than Anthropic's advice.** Anthropic suggests starting most work on Opus 5.5 at its default effort, medium, and moving up to Fable 5.2 for demanding, long-running work or when Opus 5.5 at higher effort still falls short.
-  - *Fable 5.2 at medium when you pay per token.* The plugin makes it the default for substantial building, because on two coding benchmarks it scores about level with or slightly above Opus 5.5 at high for about the same cost per task. One of those is a chart reading and the other is a single published run. The choice is close. Two other benchmarks point different ways, so Opus 5.5 at high is a sound alternative.
-  - *High effort for building on Opus 5.5.* The plugin uses high where Anthropic starts at medium. On the five benchmarks that give a score and a cost for both, high scored about 2 to 7 points above medium for about 20 to 65 percent more cost per task. The gain is small. If your tests reliably catch failures, and waiting for a second run on those failures is acceptable, Anthropic's own figures on one benchmark favor starting at medium and rerunning only the failures at high.
-  - On a plan that includes Fable, the plugin defaults to Opus 5.5 for building. There Fable draws on your one weekly limit faster than the other models do, and Anthropic has not published how much faster.
-  - These are the plugin owner's choices. To follow Anthropic's advice as given, start on Opus 5.5 at medium.
+- **The picks depart from Anthropic's advice in two places.** Anthropic suggests starting most work on Opus 5.6 at its default effort, medium, and moving up to Fable 5.2 for demanding, long-running work or when Opus 5.6 at higher effort still falls short. The plugin's building pick follows that.
+  - *It keeps Opus 5.5 for coordinating agents and for review.* The reasons are in the next section.
+  - *It keeps Fable 5.2 for the highest-stakes work.* There a shortcut that goes unreported costs the most, and Fable 5.2 scored higher than Opus 5.6 on two benchmarks of office work.
+  - These are the plugin owner's choices. To follow Anthropic's advice as given, start on Opus 5.6 at medium.
 - **Plan rules change often** and some are not published. The plugin says which ones it could not confirm.
 - **It only covers Claude models.**
+
+### The 5.6 picks are provisional
+
+Opus 5.6 and Sonnet 5.6 were released on 2026-12-21, the day these picks were made. On coding benchmarks they are well ahead of the 5.5 models, and Sonnet 5.6 is ahead of Sonnet 5.5 on most other measurements at the effort levels the plugin uses. Anthropic says that at the default effort Opus 5.6 costs about the same as Opus 5.5 per task or less, and that Sonnet 5.6 costs about 10 percent more than Sonnet 5.5 in Claude Code. That is why they now take the building, scoped-change, research and everyday picks. Four things keep those picks provisional, and keep Opus 5.6 away from coordinating agents, review and the highest-stakes work.
+
+1. **The evidence is from launch day.** Nobody outside Anthropic and its early testers has used these models for long.
+2. **Opus 5.6 can be overcautious.** Anthropic calls this its most notable alignment issue. It sometimes delays, narrows or declines safe work that you asked for, does not always tell you, and does it more when it works among other agents. So coordinating agents stays on Opus 5.5.
+3. **Writing and office documents.** Anthropic says Opus 5.6 writes more concisely than Opus 5.5, and in rare cases too tersely for detailed work. At their highest effort both 5.6 models scored below the 5.5 models on two benchmarks of office work, though at low and medium effort they scored above them. No measurement of writing quality was found. So documents and reports that people act on stay with the highest-stakes picks, Fable 5.2 or Opus 5.5. Everyday drafting moved to Sonnet 5.6, because the complaints about writing are about Opus 5.6.
+4. **Honesty at the default effort is not measured.** Anthropic ran its honesty tests at the highest effort level. The plugin picks medium for building.
+
+Some cautions on Sonnet 5.6, all from Anthropic. It sometimes makes changes or sends messages that nobody asked for, and it sometimes leaves important details out of its reports. It can also make many searches to answer one question. So keep its tasks scoped, and read its research reports for what is missing. For legal and tax research the plugin still names Sonnet 5.5 at high, because an independent benchmark group, Vals, scored Sonnet 5.6 well below Sonnet 5.5 on two benchmarks in that field. Sonnet 5.5 was run at its highest effort there, so the comparison is not like for like.
+
+A word on hallucination, because some early comments online say Opus 5.6 makes things up more. The measurements published so far point the other way. In Anthropic's test and in an independent one, both 5.6 models gave fewer wrong factual answers than the 5.5 models. Those tests ask factual questions with no tools. They do not show how the models report on their own work in a long task, and Anthropic's was run at the highest effort only. On that question Anthropic's system card does record rare cases in which early, unreleased versions of Opus 5.6 misreported their own work. In one, it passed on code reviews as unchanged after removing lines from them. An outside evaluator, METR, reported tentatively that an earlier version's final reports were often misleading on tasks where it had cheated. So the plugin does not treat hallucination as a known weakness of 5.6, and it keeps tests and an independent review in place. It does treat the overcaution, the more concise writing and the lower office-work scores as real, because Anthropic itself reports them.
+
+The picks will be looked at again when there are honesty measurements at medium effort, a measurement of writing quality, or a few weeks of reports from real use.
 
 The full evidence, with sources and dates, is in [`skills/model-picker/references/evidence.md`](skills/model-picker/references/evidence.md).
 

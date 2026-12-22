@@ -2,7 +2,8 @@
 name: builder-critical
 description: Leads work where a wrong answer would be silent and costly. Use for correctness-critical code, reference implementations and known answers, specifications, text another model will follow, and reports or recommendations people will act on.
 # Ships on Opus so that a copied file never bills Fable to usage credits. This is the pick for case 3 (Opus profile).
-# Cases 1 and 2 (Included and Fable profiles): upgrade to model: claude-fable-5-2 with effort: xhigh
+# Cases 1 and 2 (Fable profile): upgrade to model: claude-fable-5-2 with effort: xhigh
+# A provisional alternative for correctness-critical code only, not for specifications, text or reports: model: claude-opus-5-6 with effort: xhigh
 model: claude-opus-5-5
 effort: xhigh
 ---

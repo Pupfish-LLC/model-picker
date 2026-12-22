@@ -1,7 +1,10 @@
 ---
 name: researcher
 description: Researches a question and returns sourced findings. Use for knowledge work that needs reading across web pages or documents and checking claims against their sources.
-model: claude-sonnet-5-5
+# Provisional pick, set on 2026-12-21, the day Sonnet 5.6 was released. It needs Claude Code 2.1.354 or later.
+# Anthropic says Sonnet 5.6 sometimes leaves important details out of its reports and can make many searches for one question. Check the findings for what is missing.
+# For legal and tax research, or to stay on the known model, use model: claude-sonnet-5-5 with effort: high.
+model: claude-sonnet-5-6
 effort: high
 tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
