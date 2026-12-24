@@ -7,7 +7,7 @@ description: Use for choosing a Claude model and effort level for a task, an age
 
 Pick the Claude model and effort level that fits the work, the stakes and the way the person pays. The aim is the cheapest pick that still gets the work right the first time. A pick that is too large wastes money or plan allowance. A pick that is too small costs more in the end, because failed attempts and rework are not free.
 
-**Last reviewed: 2026-12-21.** Covers Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. Opus 5.6 and Sonnet 5.6 came out that day, so **every pick that names one is provisional**. Step 3 says why.
+**Last reviewed: 2026-12-24.** Covers Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. Opus 5.6 and Sonnet 5.6 came out on 2026-12-21, so **every pick that names one is provisional**. Step 3 says why.
 
 Every score and cost behind this guidance is Anthropic's published figure, a reading of an Anthropic chart or a third party's measurement, not a measurement on the user's own work. Treat the picks as a well-supported starting point. When a choice is close, say so, and suggest the user measure on their own work.
 
@@ -60,16 +60,17 @@ The rest is the same on both profiles.
 
 **Why the 5.6 picks are provisional.** They rest on a large measured lead, mostly in coding. On two coding boards, FrontierCode 2.0 and the Coding Agent Index, Opus 5.6 at medium scored above Fable 5.2 at medium for about half the cost per task, so the building default is the same on both profiles. Four things keep the picks provisional, and keep Opus 5.6 off coordination, review and the highest stakes (`references/evidence.md`, section 14).
 
-1. **Launch-day evidence.** All of it is from the release day or before.
+1. **Launch-week evidence.** All of it is from the release day, the days before it or the three days after.
 2. **Overcaution.** Anthropic calls it Opus 5.6's most notable alignment issue. It sometimes delays, narrows or declines safe work the user wants, does not always say so, and does it more among other agents. So coordination stays on Opus 5.5.
-3. **Writing and documents.** Anthropic says Opus 5.6 writes more concisely, and in rare cases too tersely for detailed work. At max effort both 5.6 models scored below their 5.5 versions on two office-work benchmarks, though above them at low and medium. Writing quality is not measured. So documents and reports people act on stay in the top row.
+3. **Writing and documents.** Anthropic says Opus 5.6 writes more concisely, and in rare cases too tersely for detailed work. At max effort both 5.6 models scored below their 5.5 versions on two office-work benchmarks, though above them at low and medium. Writing quality is measured only for short fiction, where a third party ranked both 5.6 models above Fable 5.2 and Opus 5.5. Nothing measures documents or reports. So documents and reports people act on stay in the top row.
 4. **Honesty at medium effort is not measured.** Anthropic ran its honesty and hallucination tests at max effort.
 
 On hallucination, what has been measured favors 5.6: fewer wrong factual answers than 5.5 in closed-book recall tests, which are not agent runs. Against that, Anthropic records rare cases of early Opus 5.6 snapshots misreporting their own work, and METR's tentative findings on an earlier snapshot include misleading final reports (section 14).
 
-The picks would change with honesty measurements at medium effort, a measurement of writing quality, or two to four weeks of reports from real use.
+The picks would change with honesty measurements at medium effort, a measurement of how the 5.6 models write documents and reports, or two to four weeks of reports from real use.
 
-- **Sonnet 5.6**, by Anthropic's account, sometimes makes changes nobody asked for, leaves details out of its reports and searches more than a question needs. Keep its tasks scoped and check its reports. A third party scored it well below Sonnet 5.5 at max effort on two legal and tax benchmarks, hence Sonnet 5.5 for that research.
+- **Sonnet 5.6**, by Anthropic's account, sometimes makes changes nobody asked for, leaves details out of its reports and searches more than a question needs. Keep its tasks scoped and check its reports. A third party, Vals, scored it well below Sonnet 5.5 on tax research, with both at max effort, mostly because it left things out. Hence Sonnet 5.5 for legal and tax research. The legal half of that case has weakened (`references/evidence.md`, section 9).
+- **The closing note.** Vals also found that both 5.6 models sometimes name a problem in their final report and hand in the work anyway. Read the note before accepting the work.
 - **To stay on the known models, or where a 5.6 model cannot be used:** Opus 5.5 at high for building, Sonnet 5.5 at medium for scoped changes and everyday work, Sonnet 5.5 at high for research. In situation 2, Fable 5.2 at medium was the building pick up to 2.1.4 and remains a close alternative. When building on Opus 5.5, the last step up on the Opus profile is xhigh, and the reviewer is the same model as the author, so lean harder on tests. Opus 5.6 requires 30-day data retention, so under zero data retention it needs Anthropic's confirmation first. On Enterprise plans both 5.6 models are off until an admin turns them on, and Opus 5.5 stays the default even then.
 - **Correctness-critical code alone:** Opus 5.6 at xhigh is a provisional alternative to the top row. It scored above Fable 5.2 and Opus 5.5 on both of those coding boards, though not on every coding benchmark.
 
@@ -88,7 +89,7 @@ The evidence for every row is in `references/evidence.md`.
 7. **Price per token is not cost per task.** A model that costs twice as much per token can cost less per task if it needs fewer tokens or fewer attempts. Compare cost per finished task.
 8. **Pick the model at the start of a long session and keep it.** Switching models makes the next request reread the whole conversation with no cache discount. Changing effort is cheap on the current models, but it can still break the prompt cache in a few setups (details in `references/plans-and-costs.md`).
 9. **Do not start an agent for something one tool call can do.** Each agent has a fixed start cost of thousands of tokens.
-10. **Spend the allowance you have.** A weekly allowance unused at the reset is lost. If the weekly limit is heading to finish the week well under its cap, step the default up one level. If it is running out early, step down the lower-stakes work first, never the highest-stakes work. Judge by the weekly limit, which every model draws on. Before moving work to Fable in situation 1, also check that the Fable bar, which shows the 50 percent cap, has room.
+10. **Spend the allowance you have.** A weekly allowance unused at the reset is lost. If the weekly limit is heading to finish the week well under its cap, step the default up one level. If it is running out early, step down the lower-stakes work first, never the highest-stakes work. Judge by the weekly limit, which every model draws on. Before moving work to Fable in situation 1, also check that the Fable bar, which shows the 50 percent cap, has room. On a Team plan, ask first whether the team shares a daily and weekly limit. Some do, and stepping up then uses allowance that teammates need.
 11. **Keep fast mode off for agent work.** It costs about double. Use it only when speed matters more than cost. On the Anthropic API it is not offered for Opus 5.6, and with it on, new Claude Code sessions start on Opus 5.5.
 12. **Do not relitigate a pick without new information.** Change a pick when there is a new model, new published evidence, or a measurement on the user's own work.
 
@@ -123,7 +124,7 @@ How to set it: <one line for where they are working>
 
 How to set it, by surface:
 
-- **Claude Code main session:** `/model <name>` and `/effort <level>` at the start of the session. The 5.6 models need Claude Code 2.1.354 or later, and Fable 5.2 needs 2.1.321. From 2.1.354 `opus` and `sonnet` mean the 5.6 models, and a saved 5.5 choice was moved to 5.6. So name a 5.5 pick by its full ID, such as `/model claude-opus-5-5`, or set `ANTHROPIC_DEFAULT_OPUS_MODEL`. An effort level saved for 5.5 does not carry over.
+- **Claude Code main session:** `/model <name>` and `/effort <level>` at the start of the session. The 5.6 models need Claude Code 2.1.354 or later, and Fable 5.2 needs 2.1.321. From 2.1.354 `opus` and `sonnet` mean the 5.6 models, and a saved 5.5 choice was moved to 5.6. So name a 5.5 pick by its full ID, such as `/model claude-opus-5-5`, or set `ANTHROPIC_DEFAULT_OPUS_MODEL`. An effort level saved for 5.5 does not carry over. Do not suggest the advisor, a second model that the main model consults. It is deprecated and turns off from 2027-01-05. Choose one model with `/model` (`references/claude-code-setup.md`, section 10).
 - **Claude Code subagents:** an agent file with `model:` and `effort:` in its front matter. Set both. See below.
 - **Claude apps:** the model selector, and the effort control where one is shown. Do not give click-by-click instructions from memory.
 - **Through the Claude Platform:** the model ID and the effort setting on the request. Note that Sonnet 5.5 and Fable 5.2 default to high there and to medium in the apps and Claude Code. Opus 5.6 and Sonnet 5.6 default to medium. For agent work, Anthropic advises a `max_tokens` (output cap) of 64,000, or 128,000, the maximum, when a single cut-off attempt is costly.

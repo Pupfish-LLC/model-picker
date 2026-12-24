@@ -1,6 +1,6 @@
 # How to read a score against cost chart
 
-Last reviewed 2026-12-21.
+Last reviewed 2026-12-24. The method did not change at that review. One of the common mistakes at the end was widened and one was added, from what that review ran into.
 
 Anthropic publishes charts that plot a benchmark score against the cost per task for each model at each effort level. This is the method used to turn those charts into picks. Use it when a new model or a new chart appears, or when the user wants to see the reasoning.
 
@@ -44,12 +44,13 @@ Charts are not the whole placement. Before a new model takes a pick, read what i
 
 ## Common mistakes
 
-- Comparing Elo scores across release pages. Elo is relative to the pool of models on each page.
+- Comparing Elo scores across release pages, or across readings of one page made on different days. Elo is relative to the pool of models on each page, and it shifts as models join the pool.
 - Comparing scores across benchmark versions. A new version usually changes the tasks and the grading.
 - Reading a release table as if every score were at the same effort. Tables usually show each model's highest effort, which is rarely the effort worth paying for.
 - Treating an effort level as the same amount of work on two models. Anthropic says of Opus 5.6 and Opus 5.5 that "a level doesn't mean the same amount of thinking on each". Compare two models at the same cost, or each at the effort it would be run at, not only at the same label.
 - Treating price per token as cost per task.
 - Mixing cost per task with cost per solved task. The first counts every attempt. The second divides the spend by the tasks that passed, so it is higher, and the gap grows as the pass rate falls.
+- Setting a leaderboard's total cost for a whole run beside a cost per task. Divide the total by the number of trials first, and compare the result only within that leaderboard.
 - Reading much into a benchmark near its ceiling. When every strong model scores above 90 percent, the benchmark shows cost differences more clearly than differences in capability.
 - Treating a single run as settled. Anthropic's tables say which points are one run.
 - Treating a chart reading as exact. Log-scale axes make small reading errors large.
